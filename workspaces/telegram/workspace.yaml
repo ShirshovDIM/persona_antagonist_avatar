@@ -1,0 +1,9 @@
+id: telegram
+post: Собеседник
+occupant: antagonist
+session: addressed-thread
+status: prototype
+mode: shift
+capabilities: [reply, voice, circle]
+default_style: cold
+memory: thread-ram

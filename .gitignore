@@ -1,0 +1,45 @@
+# Local Python state
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Secrets and operator state
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+*.token
+*.apikey
+*apikey.txt
+*.log
+status.json
+stop.request
+*.lock
+
+# Private editor materials, runtime outputs and external dependencies
+author-only/
+thoughts/
+work/
+assets/
+stock/
+captures/
+recordings/
+antagonist-b-performance-v3/
+*.blend
+*.blend1
+*.glb
+*.gltf
+*.mp4
+*.mov
+*.ogg
+*.mp3
+*.wav
+*.zip
+*.gguf
+*.onnx
+*.safetensors

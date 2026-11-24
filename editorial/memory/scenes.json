@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "segment": "scenes",
+  "entries": [
+    {
+      "id": "corridor_resident",
+      "status": "prototype_scene",
+      "audience": "actor",
+      "source": "false_bottom_wiki/thoughts/shared/antagonist-draft.md#L11-L18",
+      "scene_id": "corridor-rehearsal",
+      "text": "Локальная репетиция: городской проход. Жилец может узнать повадку преследователя, но не знает личности. У игрока остаётся путь уйти.",
+      "cues": []
+    },
+    {
+      "id": "corridor_eyes",
+      "status": "prototype_scene",
+      "audience": "actor",
+      "source": "false_bottom_wiki/thoughts/shared/antagonist-draft.md#L25-L39",
+      "scene_id": "corridor-rehearsal",
+      "text": "Вид и звук должны сообщать то, что наблюдается: есть проход и его можно обойти; тишина сама по себе не доказывает, что фигура ушла. Точные позиции не известны по одному тексту.",
+      "cues": []
+    }
+  ]
+}

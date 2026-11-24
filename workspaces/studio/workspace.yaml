@@ -1,0 +1,9 @@
+id: studio
+post: Актёр
+occupant: antagonist
+session: local-take
+status: prototype
+mode: craft
+capabilities: [stock, render]
+default_style: cold
+memory: none
