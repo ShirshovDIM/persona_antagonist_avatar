@@ -2,6 +2,7 @@
 import re
 from dataclasses import dataclass
 from .workplace import MODES
+from . import social_play
 
 PROOF = re.compile(r"\b(?:докаж(?:и|ите)|доказательств\w*|обоснуй(?:те)?|не\s+соглас(?:ен|на|ны)|"
                    r"почему\s+(?:ты|вы)\s+(?:так|счита\w*)|на\s+ч[её]м\s+основан\w*)\b",re.I)
@@ -17,6 +18,8 @@ class Choice:
     mode: str
     reason: str
     guard: str | None = None
+    voice_hint: str = ""  # ephemeral intent enum, not the incoming message
+    beat: social_play.Beat | None = None
 
 
 _UNCHECKED=object()
@@ -27,8 +30,13 @@ def decide(text, history, rules, default, override="auto", *, checked_guard=_UNC
     line=rules._clean(text)
     guard=("stop" if STOP.fullmatch(line) else rules._guard(line)) if checked_guard is _UNCHECKED else checked_guard
     if guard: return Choice("cold","граница роли",guard)
+    beat=social_play.read(line,history)
+    if beat and beat.kind in {"plain","explain","admit","yield","resume"}:
+        return Choice("cold", "ответ без нажима", beat=beat)
     if SERIOUS.search(line): return Choice("cold","просьба говорить прямо")
-    if override != "auto": return Choice(override,"выбор оператора")
+    if override != "auto": return Choice(override,"выбор оператора",beat=beat)
+    if beat and beat.playful and not PROOF.search(line):
+        return Choice("irony","подхват реплики",beat=beat)
     def cue(s):
         if PROOF.search(s): return Choice("proof","просьба обосновать")
         if IRONY.search(s): return Choice("irony","ироничное объяснение")

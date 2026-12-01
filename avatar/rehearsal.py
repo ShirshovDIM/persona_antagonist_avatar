@@ -21,6 +21,23 @@ class Sink:
     def upload(self,*args): raise AssertionError("No real upload in rehearsal")
 
 
+class SocialWire:
+    """Text-only fake Telegram transport for the DM + GroupRooms social rehearsal."""
+    def __init__(self):
+        self.sent = []
+
+    def call(self, method, body):
+        if method == "getChatAdministrators":
+            return [{"status": "creator", "user": {"id": 11}}]
+        if method == "getChatMember":
+            return {"status": "member", "user": {"id": 77}}
+        if method == "sendChatAction":
+            return True
+        assert method == "sendMessage", method
+        self.sent.append(body["text"])
+        return {"message_id": 500 + len(self.sent)}
+
+
 class Rehearsal:
     def __init__(self, workplace, stage, override="auto", *, scene_id=None):
         self.bound=Binding(workplace,stage,offline=True,override=override,scene_id=scene_id)

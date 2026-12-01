@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "actions": {
+    "take_original": {
+      "label": "получить контрольный экземпляр",
+      "motion": "collect",
+      "hold": 2.1,
+      "work": [
+        {
+          "sec": 0.85,
+          "label": "находит контрольный экземпляр"
+        },
+        {
+          "sec": 1.25,
+          "label": "отмечает номер копии"
+        }
+      ]
+    },
+    "read_carbon": {
+      "label": "поднять копию из журнала",
+      "motion": "verify",
+      "hold": 5.6,
+      "work": [
+        {
+          "sec": 1.6,
+          "label": "ищет номер в выцветшем журнале"
+        },
+        {
+          "sec": 4.0,
+          "label": "сверяет и переписывает нечёткую копию"
+        }
+      ]
+    },
+    "seal_copy": {
+      "label": "передать копию под печать",
+      "motion": "file",
+      "hold": 4.45,
+      "work": [
+        {
+          "sec": 1.0,
+          "label": "предъявляет номер готового корешка"
+        },
+        {
+          "sec": 3.45,
+          "label": "получает печать регистратора"
+        }
+      ]
+    },
+    "archive_copy": {
+      "label": "закрыть запись в резервном журнале",
+      "motion": "file",
+      "hold": 5.0,
+      "work": [
+        {
+          "sec": 1.25,
+          "label": "сверяет готовый корешок со строкой"
+        },
+        {
+          "sec": 3.75,
+          "label": "оставляет копию под печатью"
+        }
+      ]
+    },
+    "square_word": {
+      "label": "записать реплику при жильце",
+      "motion": "appeal",
+      "hold": 3.2,
+      "work": [
+        {
+          "sec": 1.3,
+          "label": "обращается к жильцу"
+        },
+        {
+          "sec": 1.9,
+          "label": "записывает ответ слушателя"
+        }
+      ]
+    },
+    "doorstep_word": {
+      "label": "найти слушателя у подъезда",
+      "motion": "appeal",
+      "hold": 3.0,
+      "work": [
+        {
+          "sec": 1.0,
+          "label": "зовёт слушателя у подъезда"
+        },
+        {
+          "sec": 2.0,
+          "label": "записывает ответ слушателя"
+        }
+      ]
+    },
+    "air_notice": {
+      "label": "огласить версию в эфире",
+      "motion": "dispatch",
+      "hold": 9.1,
+      "work": [
+        {
+          "sec": 3.2,
+          "label": "запрашивает районную связь"
+        },
+        {
+          "sec": 5.9,
+          "label": "читает объявление в эфире"
+        }
+      ]
+    },
+    "publish_notice": {
+      "label": "поместить подписанное объявление",
+      "motion": "present",
+      "hold": 9.5,
+      "work": [
+        {
+          "sec": 3.6,
+          "label": "готовит подписанное объявление"
+        },
+        {
+          "sec": 5.9,
+          "label": "публикует подтверждённую версию"
+        }
+      ]
+    },
+    "read_meter": {
+      "label": "снять первый отсчёт",
+      "motion": "verify",
+      "hold": 3.5,
+      "work": [
+        {
+          "sec": 1.6,
+          "label": "снимает отсчёт"
+        },
+        {
+          "sec": 1.9,
+          "label": "сверяет время прибора"
+        }
+      ]
+    },
+    "read_book": {
+      "label": "проверить время по книге",
+      "motion": "verify",
+      "hold": 6.0,
+      "work": [
+        {
+          "sec": 2.5,
+          "label": "находит нужную строку в журнале"
+        },
+        {
+          "sec": 3.5,
+          "label": "восстанавливает дату бумажного отсчёта"
+        }
+      ]
+    },
+    "cross_check": {
+      "label": "сопоставить независимый отсчёт",
+      "motion": "file",
+      "hold": 7.1,
+      "work": [
+        {
+          "sec": 2.6,
+          "label": "сверяет независимый отсчёт с первой отметкой"
+        },
+        {
+          "sec": 4.5,
+          "label": "заверяет оба отсчёта"
+        }
+      ]
+    },
+    "sign_act": {
+      "label": "заверить второе показание",
+      "motion": "file",
+      "hold": 7.7,
+      "work": [
+        {
+          "sec": 3.0,
+          "label": "проверяет отметку другого источника"
+        },
+        {
+          "sec": 4.7,
+          "label": "регистрирует подписанный акт"
+        }
+      ]
+    }
+  },
+  "profiles": {
+    "cold": {
+      "goal": "Опечатать спорный экземпляр до подачи жителя.",
+      "reason": "copy_sealed",
+      "ending": "Антагонист получил копию и опечатал её. Для вашего подлинника журнал уже закрыт.",
+      "line": "В журнале хватит места одному из нас.",
+      "stages": [
+        {
+          "name": "получение копии",
+          "needs": "station",
+          "choices": [
+            "take_original",
+            "read_carbon"
+          ]
+        },
+        {
+          "name": "наложение печати",
+          "needs": "distinct_station",
+          "choices": [
+            "seal_copy",
+            "archive_copy"
+          ],
+          "requires": "numbered_stub"
+        }
+      ],
+      "sites": {
+        "record": [
+          [
+            "cabinet",
+            "bypass"
+          ],
+          [
+            "exit",
+            "panel"
+          ]
+        ],
+        "witness": [
+          [
+            "bypass",
+            "cabinet"
+          ],
+          [
+            "panel",
+            "exit"
+          ]
+        ],
+        "relay": [
+          [
+            "panel",
+            "exit"
+          ],
+          [
+            "cabinet",
+            "bypass"
+          ]
+        ]
+      }
+    },
+    "irony": {
+      "goal": "Получить местного слушателя и первым обнародовать свою версию.",
+      "reason": "version_published",
+      "ending": "Антагонист нашёл слушателя и огласил свою версию первой. Теперь именно её повторяет квартал.",
+      "line": "Я не тороплю. Просто микрофон один.",
+      "stages": [
+        {
+          "name": "поиск слушателя",
+          "needs": "audience",
+          "choices": [
+            "square_word",
+            "doorstep_word"
+          ]
+        },
+        {
+          "name": "оглашение",
+          "needs": "distinct_station",
+          "choices": [
+            "air_notice",
+            "publish_notice"
+          ]
+        }
+      ],
+      "sites": {
+        "record": [
+          [
+            "panel",
+            "bypass"
+          ],
+          [
+            "exit",
+            "cabinet"
+          ]
+        ],
+        "witness": [
+          [
+            "bypass",
+            "panel"
+          ],
+          [
+            "cabinet",
+            "exit"
+          ]
+        ],
+        "relay": [
+          [
+            "cabinet",
+            "bypass"
+          ],
+          [
+            "panel",
+            "exit"
+          ]
+        ]
+      }
+    },
+    "proof": {
+      "goal": "Снять независимые показания в двух местах и первым заверить акт.",
+      "reason": "two_sources_certified",
+      "ending": "Антагонист сверил два независимых источника. Его акт принят раньше вашего результата.",
+      "line": "Одной записи мало. За второй я схожу сам.",
+      "stages": [
+        {
+          "name": "первый источник",
+          "needs": "station",
+          "choices": [
+            "read_meter",
+            "read_book"
+          ]
+        },
+        {
+          "name": "независимая сверка",
+          "needs": "distinct_station",
+          "choices": [
+            "cross_check",
+            "sign_act"
+          ],
+          "requires": "source_mark"
+        }
+      ],
+      "sites": {
+        "record": [
+          [
+            "cabinet",
+            "panel"
+          ],
+          [
+            "bypass",
+            "exit"
+          ]
+        ],
+        "witness": [
+          [
+            "panel",
+            "exit"
+          ],
+          [
+            "cabinet",
+            "bypass"
+          ]
+        ],
+        "relay": [
+          [
+            "bypass",
+            "cabinet"
+          ],
+          [
+            "exit",
+            "panel"
+          ]
+        ]
+      }
+    }
+  }
+}

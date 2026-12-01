@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "note": "Только локальные модули архитектуры Panel Sections v4, две дорожки звука и три исходных клипа B. Персонажи собираются эксклюзивно из указанного мастера, см. modular_cast.json.",
+  "assets": [
+    {
+      "target": "panel_balcony.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/balcony.glb",
+      "sha256": "62a32599d9754beb0ff94ae4010dfce4ac5b1392aa84a2008d001a11241f9d0d",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_blind.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/blind.glb",
+      "sha256": "e450162c2c0222690928309700c1989c82c1d0331f236d5f8ec0dfa53871cfcb",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_canopy.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/canopy.glb",
+      "sha256": "98891491b92935dafac5c6dbcf191c49290db5f14f6d8090e85559975d6eec5f",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_closure.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/closure.glb",
+      "sha256": "ccd658a6d46336d7feeadbadf7c03a3d0afc6eea8037e0018fcec82c80860b00",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_entry.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/entry.glb",
+      "sha256": "860a79ba36100a4bc86a66f68b719df01f1ef91cada6cabbd653e7e3f77ff931",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_filters.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/filters.glb",
+      "sha256": "23b8516b8596ee7094d926933b8fae79318f9747d891e9b1895ed7934048087f",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_floor.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/floor.glb",
+      "sha256": "60d244b5f71bf7901c82aaf639384aac89cbbac6d8429823d284f93f3f9b774c",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_parapet.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/parapet.glb",
+      "sha256": "00d080108fe0b2bb52032edce4f29e5934da2541dafdaa085e4d1eb6162fba5a",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_pipe.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/pipe.glb",
+      "sha256": "6f2471a3888890286fe067bf8f2579d7f4bfb957da4db56f4fe52458c801c845",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_stair.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/stair.glb",
+      "sha256": "0f3e091f09439e64b2e2360c45133895c58b104fb86849da16fdcec5c539107b",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_terminal_weather.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/terminal_weather.glb",
+      "sha256": "b1d046472861ad45825c914077158718139c3d7a113ac68d1b7beaadc5973730",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_window.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/window.glb",
+      "sha256": "3c8beb01920506baa543bd3d97c684140094de0bd5773eb42efdc745430db7c4",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_window_alt.glb",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/window_alt.glb",
+      "sha256": "64b51bee30196b300879a5612b32992f458c88c342ee95d21a768d535aae3e66",
+      "use": "Подлинная секция жилого фасада Panel Sections v4"
+    },
+    {
+      "target": "panel_concrete_albedo.png",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/materials/textures/concrete/128/albedo.png",
+      "sha256": "7b4b91e54dc2deb37ebb88515ca92a28aeb344544eadf09ca5b9552c1b6667ea",
+      "use": "Карта исходного архитектурного комплекта Panel Sections v4"
+    },
+    {
+      "target": "panel_concrete_normal.png",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/materials/textures/concrete/128/normal.png",
+      "sha256": "eb258dfe7729f55efc7eec25e8275abe4bbf9fe54bc85e2a2219b55cc8f90a94",
+      "use": "Карта исходного архитектурного комплекта Panel Sections v4"
+    },
+    {
+      "target": "panel_concrete_orm.png",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/materials/textures/concrete/128/orm.png",
+      "sha256": "b4bab89c11e6f7a2a778acca955d9753a42ef651757f12fc5d0cae6920414438",
+      "use": "Карта исходного архитектурного комплекта Panel Sections v4"
+    },
+    {
+      "target": "panel_metal_albedo.png",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/materials/textures/metal/128/albedo.png",
+      "sha256": "b4b381f1380ce625c2a0a9d153a48913013402b46e9b0d0564e512081b379c55",
+      "use": "Карта исходного архитектурного комплекта Panel Sections v4"
+    },
+    {
+      "target": "panel_metal_normal.png",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/materials/textures/metal/128/normal.png",
+      "sha256": "4e7267447ce9a2ad47a4ba24eb0e21702688ec79f8b9e91d8aa44a36aec72e61",
+      "use": "Карта исходного архитектурного комплекта Panel Sections v4"
+    },
+    {
+      "target": "panel_metal_orm.png",
+      "source": "prototypes/false-bottom-district-panel-v4/assets/panel_v4/materials/textures/metal/128/orm.png",
+      "sha256": "c8a18e7239a86bf52fc67f1af0c3998990bf55d8ae5585143c3f0417dd27c8c3",
+      "use": "Карта исходного архитектурного комплекта Panel Sections v4"
+    },
+    {
+      "target": "town_evening.ogg",
+      "source": "false_bottom/assets/audio/ambient/town_evening.ogg",
+      "sha256": "7e8a026206972365ee3b34f17db255c55d2e450dc2d429b602ddad85fafaeac1",
+      "use": "Тихий фон городского квартала"
+    },
+    {
+      "target": "panel_click.ogg",
+      "source": "false_bottom/assets/audio/ui/click_close.ogg",
+      "sha256": "d9afe5703d79a1aca6ee0d4254ee8541d6be96bd9f70baef0cacae2c832a8906",
+      "use": "Щелчок взаимодействия"
+    },
+    {
+      "target": "b_walk.tres",
+      "source": "prototypes/false-bottom-district-panel-v4/chase/locomotion/assets/B_WALK.tres",
+      "sha256": "6bd723064ee827b0d125b438c3bb601df9c08e3fefb6c7b90ccf297cbb550faa",
+      "use": "Исходный Godot-цикл B: шаг, 42 дорожки"
+    },
+    {
+      "target": "jog_04.tres",
+      "source": "prototypes/false-bottom-district-panel-v4/lookdev/antagonist_b_jog_run/assets/JOG_04.tres",
+      "sha256": "0c1f9d166a6603fb79f1d74c86b7838291a3a2449bd0e863b736fc2a68717804",
+      "use": "Исходный Godot-цикл B: лёгкий бег, 42 дорожки"
+    },
+    {
+      "target": "run_05.tres",
+      "source": "prototypes/false-bottom-district-panel-v4/lookdev/antagonist_b_jog_run/assets/RUN_05.tres",
+      "sha256": "4000afd439646850ec176db6955f7930a979abc3926d9559e35149c96b9333d5",
+      "use": "Исходный Godot-цикл B: бег, 42 дорожки"
+    }
+  ]
+}

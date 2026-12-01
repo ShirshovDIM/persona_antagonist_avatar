@@ -20,6 +20,7 @@ venv/
 status.json
 stop.request
 *.lock
+access.sqlite3*
 
 # Private editor materials, runtime outputs and external dependencies
 author-only/
@@ -35,6 +36,7 @@ antagonist-b-performance-v3/
 *.glb
 *.gltf
 *.mp4
+!/docs/media/antagonist-intro.mp4
 *.mov
 *.ogg
 *.mp3
@@ -43,3 +45,10 @@ antagonist-b-performance-v3/
 *.gguf
 *.onnx
 *.safetensors
+
+# Godot demo staged from the local False Bottom source tree
+/godot_demo/.godot/
+/godot_demo/art_local/
+/godot_demo/build/
+/godot_demo/evidence/
+*.pck

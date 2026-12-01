@@ -59,6 +59,8 @@ def clean_data(scene, args):
         cue = t["cue_seconds"]
         sets.stage(scene, args.mode, frames, fps, cue, args.resolution, args.samples)
         body.animate(scene, args.mode, frames, fps, t["tracks"], cue)
+        from hand_score import animate_live
+        animate_live(scene, args.mode, t)
         face.animate(scene, args.mode, frames, fps, t["tracks"], cue)
     scene.render.resolution_x = scene.render.resolution_y = args.resolution
     scene.render.resolution_percentage = 100

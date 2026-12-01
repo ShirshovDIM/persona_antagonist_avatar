@@ -54,8 +54,10 @@ def _environment(**extra):
 @contextmanager
 def _gpu_slot(timeout=900.):
     """Serialize this overlay's Blender jobs across caller processes."""
-    d = ROOT / "work"
-    d.mkdir(exist_ok=True)
+    # Live circles are normal use, not project build outputs. Keep the single
+    # Blender lock shared by operator processes and outside the source tree.
+    d = Path(os.getenv("LOCALAPPDATA") or tempfile.gettempdir())/"PersonaAntagonistAvatar"/"renderer"
+    d.mkdir(exist_ok=True,parents=True)
     with (d / ".gpu.lock").open("a+b") as lock:
         if lock.seek(0, 2) == 0:
             lock.write(b"\0")

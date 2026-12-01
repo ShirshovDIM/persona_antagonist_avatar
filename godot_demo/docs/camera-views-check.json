@@ -1,0 +1,570 @@
+{
+  "engine": "4.6.1-stable (official)",
+  "physics_hz": 60,
+  "scope": "Offline integrated playable scene with real staged city and actors, chosen routes and presses. Matches are independent offline game-physics regressions, not camera or user tests.",
+  "source_sha256": {
+    "camera_lens_audit.gd": "73680bb4ab3e33f4f166581a492d70b3b32d36984af661067137a459c3f4617a",
+    "district_camera_shell.gd": "026c5dee3d7f62a525f80079f4aa357c72b361a9463fb37a46f76ea07e6c9ea9",
+    "follow_camera.gd": "d923c4f3af55a2948da2130e67176dd4e6f8138eea85d8e40b3930273fad03b9",
+    "player.gd": "9f9402eeeaaeffefa789c26340877730c5c47769d7102c4cdee49c914f3f8e0c",
+    "verify_player_camera.gd": "432aa6c7fda1254e00b1772cec80090c862f1f691c8585af7e0370fd63a50f7e",
+    "tests/verify_camera_facades.gd": "5a9fae32fdbbcb38b7c4ad7c844e6c112610d0812066d1ae1961dbdd00ecfe67",
+    "tests/verify_camera_architecture.gd": "682bad6e3d7ac4e615acf06852bf36ca875644a2e3b533c86ab272567f1f8a64",
+    "tests/camera_walkthrough.gd": "84641b6c5188e47a43006bcf1c0cd05eecdb8382dc79c9cdf5c68bea944d0782",
+    "district_buildings.gd": "0e01be8cae868581cbdcc769cfe5bf32a4f10739664ba21ce015eea29a789ddd",
+    "town_frontage.gd": "6c28dc1d239bf927c13bf2438bdf2422fc9fccf584f2ba34906661f6736c533c",
+    "game.gd": "d00647477740c2c403c5bbc5395c9647b5271a47e98423aa96be14613aace105",
+    "hud.gd": "9bb4de899b55ce7ff442dee85c7d7d52c6d1be7f794bd54d996c533cc59f3457"
+  },
+  "legacy_press_baseline": {
+    "nearest": {
+      "at": "(9.833334, 0.011763, 18.69999)",
+      "clock_distance": 0.270701736211777,
+      "out": "(0.0, 0.0, 1.0)",
+      "place": "street",
+      "third": true,
+      "visible": false
+    },
+    "own_body_hidden_in_third": 669,
+    "v_sequence": [
+      [
+        false,
+        81.0,
+        0.0
+      ],
+      [
+        true,
+        68.0,
+        3.14999914169312
+      ],
+      [
+        false,
+        81.0,
+        0.0
+      ],
+      [
+        true,
+        68.0,
+        3.14999914169312
+      ]
+    ],
+    "wall_frames": 672,
+    "wall_poses": 48
+  },
+  "main_routes": {
+    "embedded_endpoint_rule": "Only a chest within 12mm of the actual GLB surface may use a fully clear endpoint <=12mm along its normal; two different camera-facing actual shirt vertices spaced >55mm must also be visible. Never applied to camera/near plane.",
+    "engine": "4.6.1-stable (official)",
+    "failure_counts": {},
+    "first_examples": [],
+    "incl_immediate_observations": 3768,
+    "physics_hz": 60,
+    "runs": [
+      {
+        "authored_chest_center_blocked_observations": 0,
+        "embedded_chest_alternate_ticks": 0,
+        "embedded_chest_alternatives": 0,
+        "max_endpoint_offset_mm": 0.0,
+        "min_separated_skin_witnesses": null,
+        "mode_observations": [
+          716,
+          206,
+          20
+        ],
+        "oracle_triangles": 235964,
+        "raw_chest_center_blocked_observations": 0,
+        "raw_chest_center_blocked_ticks": 0,
+        "seed": 1703,
+        "shell_only_visible_shirt_observations": 0,
+        "shirt_vertex_samples": 80,
+        "stages": {
+          "inhabited_overpass": {
+            "at": "(7.252357, 1.056973, 1.005872)",
+            "nominal_hits": 55,
+            "travel_m": 1.97192847728729
+          },
+          "open": {
+            "at": "(-25.1618, 0.079756, 16.78476)",
+            "camera_back": "(0.0, 0.0, 1.0)",
+            "far_frame_height": 0.337444856431749,
+            "far_m": 3.28704500198364,
+            "first_height_m": 1.60000005178154,
+            "near_frame_height": 0.580436325073242,
+            "near_m": 2.09690523147583,
+            "rest_jitter_m": 0.0
+          },
+          "outward_recovery": {
+            "end_m": 3.28704357147217,
+            "max_backstep_m": 0.0,
+            "max_out_step_m": 0.0476870536804199,
+            "start_m": 2.71832990646362
+          },
+          "projecting_window_sill": {
+            "at": "(5.166667, 0.109576, 15.6575)",
+            "lip_world": "(5.166667, 1.39337, 14.2475)",
+            "ticks_direct_boom_hits_visible_skin": 47
+          },
+          "real_right_angle": {
+            "approach": "(17.75, 2.531694, -22.25)",
+            "blocked_nominal_frames": 159,
+            "district": "junction",
+            "joint": "(16.0, 2.49, -24.0)",
+            "min_chest_m": 1.30310666561127,
+            "out1": "(-1.0, 0.0, 0.0)",
+            "out2": "(0.0, 0.0, -1.0)",
+            "recovered_chest_m": 3.1837465763092,
+            "walked_m": 2.29816638445482
+          },
+          "rendered_awning": {
+            "asset": "EntryAwning",
+            "feet": "(16.331, 2.483827, -19.5)",
+            "nominal_hits": 85,
+            "out_to_street": "(1.0, 0.0, -0.0)"
+          },
+          "ultrawide_corner": {
+            "actual_viewport": "(2520.0, 900.0)",
+            "between_tick_keys": 5,
+            "nominal_hits": 107,
+            "pitch_max_deg": 57.8618955185397,
+            "pitch_min_deg": -73.9047137822027
+          }
+        },
+        "triangle_instances": 348
+      },
+      {
+        "authored_chest_center_blocked_observations": 10,
+        "embedded_chest_alternate_ticks": 10,
+        "embedded_chest_alternatives": 10,
+        "max_endpoint_offset_mm": 12.0,
+        "min_separated_skin_witnesses": 21,
+        "mode_observations": [
+          716,
+          206,
+          20
+        ],
+        "oracle_triangles": 180320,
+        "raw_chest_center_blocked_observations": 10,
+        "raw_chest_center_blocked_ticks": 10,
+        "seed": 1,
+        "shell_only_visible_shirt_observations": 0,
+        "shirt_vertex_samples": 80,
+        "stages": {
+          "inhabited_overpass": {
+            "at": "(-4.498997, 0.970181, -0.675886)",
+            "nominal_hits": 48,
+            "travel_m": 2.08871126174927
+          },
+          "open": {
+            "at": "(20.15401, 0.072734, 16.62263)",
+            "camera_back": "(0.0, 0.0, 1.0)",
+            "far_frame_height": 0.337444856431749,
+            "far_m": 3.28704500198364,
+            "first_height_m": 1.60000006482005,
+            "near_frame_height": 0.580436325073242,
+            "near_m": 2.09690523147583,
+            "rest_jitter_m": 0.0
+          },
+          "outward_recovery": {
+            "end_m": 3.24795007705688,
+            "max_backstep_m": 0.0,
+            "max_out_step_m": 0.0578258037567139,
+            "start_m": 2.64125061035156
+          },
+          "projecting_window_sill": {
+            "at": "(3.5, 0.092716, 15.6575)",
+            "lip_world": "(3.5, 1.363413, 14.2475)",
+            "ticks_direct_boom_hits_visible_skin": 47
+          },
+          "real_right_angle": {
+            "approach": "(21.25, 0.090582, 15.75)",
+            "blocked_nominal_frames": 119,
+            "district": "entry",
+            "joint": "(23.0, 0.093413, 14.0)",
+            "min_chest_m": 1.29796481132507,
+            "out1": "(0.0, 0.0, -1.0)",
+            "out2": "(1.0, 0.0, 0.0)",
+            "recovered_chest_m": 3.1837465763092,
+            "walked_m": 2.34878003201447
+          },
+          "rendered_awning": {
+            "asset": "ShopAwning",
+            "feet": "(-21.3925, 0.21535, 16.5)",
+            "nominal_hits": 85,
+            "out_to_street": "(1.0, 0.0, -0.0)"
+          },
+          "ultrawide_corner": {
+            "actual_viewport": "(2520.0, 900.0)",
+            "between_tick_keys": 5,
+            "nominal_hits": 100,
+            "pitch_max_deg": 57.8618955185397,
+            "pitch_min_deg": -73.9047137822027
+          }
+        },
+        "triangle_instances": 286
+      },
+      {
+        "authored_chest_center_blocked_observations": 0,
+        "embedded_chest_alternate_ticks": 0,
+        "embedded_chest_alternatives": 0,
+        "max_endpoint_offset_mm": 0.0,
+        "min_separated_skin_witnesses": null,
+        "mode_observations": [
+          716,
+          206,
+          20
+        ],
+        "oracle_triangles": 200494,
+        "raw_chest_center_blocked_observations": 0,
+        "raw_chest_center_blocked_ticks": 0,
+        "seed": 17,
+        "shell_only_visible_shirt_observations": 0,
+        "shirt_vertex_samples": 80,
+        "stages": {
+          "inhabited_overpass": {
+            "at": "(0.134197, 1.881323, -8.074493)",
+            "nominal_hits": 55,
+            "travel_m": 1.87839031219482
+          },
+          "open": {
+            "at": "(-17.54704, 0.050544, 22.88942)",
+            "camera_back": "(0.92388, 0.0, 0.382683)",
+            "far_frame_height": 0.343010838826497,
+            "far_m": 3.23199796676636,
+            "first_height_m": 1.59999998600688,
+            "near_frame_height": 0.580436197916667,
+            "near_m": 2.09690642356873,
+            "rest_jitter_m": 0.0
+          },
+          "outward_recovery": {
+            "end_m": 3.2841808795929,
+            "max_backstep_m": 0.0,
+            "max_out_step_m": 0.0969796180725098,
+            "start_m": 2.17938494682312
+          },
+          "projecting_window_sill": {
+            "at": "(-18.3425, 1.953193, -9.25)",
+            "lip_world": "(-19.7525, 3.261326, -9.25)",
+            "ticks_direct_boom_hits_visible_skin": 47
+          },
+          "real_right_angle": {
+            "approach": "(-18.25, 0.047911, 23.25)",
+            "blocked_nominal_frames": 148,
+            "district": "entry",
+            "joint": "(-20.0, 0.0, 25.0)",
+            "min_chest_m": 1.30332589149475,
+            "out1": "(-1.0, 0.0, 0.0)",
+            "out2": "(0.0, 0.0, 1.0)",
+            "recovered_chest_m": 3.18374729156494,
+            "walked_m": 2.10861988505349
+          },
+          "rendered_awning": {
+            "asset": "EntryAwning",
+            "feet": "(-19.669, 2.158933, -11.75)",
+            "nominal_hits": 85,
+            "out_to_street": "(1.0, 0.0, -0.0)"
+          },
+          "ultrawide_corner": {
+            "actual_viewport": "(2520.0, 900.0)",
+            "between_tick_keys": 5,
+            "nominal_hits": 108,
+            "pitch_max_deg": 57.8618955185397,
+            "pitch_min_deg": -73.9047137822027
+          }
+        },
+        "triangle_instances": 281
+      },
+      {
+        "authored_chest_center_blocked_observations": 45,
+        "embedded_chest_alternate_ticks": 44,
+        "embedded_chest_alternatives": 45,
+        "max_endpoint_offset_mm": 8.0,
+        "min_separated_skin_witnesses": 21,
+        "mode_observations": [
+          716,
+          206,
+          20
+        ],
+        "oracle_triangles": 165500,
+        "raw_chest_center_blocked_observations": 45,
+        "raw_chest_center_blocked_ticks": 44,
+        "seed": 2,
+        "shell_only_visible_shirt_observations": 0,
+        "shirt_vertex_samples": 80,
+        "stages": {
+          "inhabited_overpass": {
+            "at": "(-8.086425, 1.121563, -0.414059)",
+            "nominal_hits": 48,
+            "travel_m": 2.08906722068787
+          },
+          "open": {
+            "at": "(23.47386, 0.07716, 17.11268)",
+            "camera_back": "(0.0, 0.0, 1.0)",
+            "far_frame_height": 0.337444856431749,
+            "far_m": 3.28704500198364,
+            "first_height_m": 1.60000006482005,
+            "near_frame_height": 0.580436325073242,
+            "near_m": 2.09690523147583,
+            "rest_jitter_m": 0.0
+          },
+          "outward_recovery": {
+            "end_m": 3.27634882926941,
+            "max_backstep_m": 0.0,
+            "max_out_step_m": 0.0926139354705811,
+            "start_m": 2.14135408401489
+          },
+          "projecting_window_sill": {
+            "at": "(-26.0, 0.113902, 16.6575)",
+            "lip_world": "(-26.0, 1.422931, 15.2475)",
+            "ticks_direct_boom_hits_visible_skin": 47
+          },
+          "real_right_angle": {
+            "approach": "(-25.25, 0.151525, 16.75)",
+            "blocked_nominal_frames": 114,
+            "district": "market",
+            "joint": "(-27.0, 0.090198, 15.0)",
+            "min_chest_m": 1.35211753845215,
+            "out1": "(0.0, 0.0, -1.0)",
+            "out2": "(-1.0, 0.0, 0.0)",
+            "recovered_chest_m": 3.1837465763092,
+            "walked_m": 2.06689859274775
+          },
+          "rendered_awning": {
+            "asset": "EntryAwning",
+            "feet": "(-16.331, 0.812908, 3.5)",
+            "nominal_hits": 85,
+            "out_to_street": "(-1.0, 0.0, -0.0)"
+          },
+          "ultrawide_corner": {
+            "actual_viewport": "(2520.0, 900.0)",
+            "between_tick_keys": 5,
+            "nominal_hits": 104,
+            "pitch_max_deg": 57.8618955185397,
+            "pitch_min_deg": -73.9047137822027
+          }
+        },
+        "triangle_instances": 259
+      }
+    ],
+    "scope": "Full offline Main; real native art and CharacterBody walking; static visual triangles near the routes; main camera frustum/LOS and skinned witnesses, not pixel-perfect or exhaustive over every seed.",
+    "seeds": [
+      1703,
+      1,
+      17,
+      2
+    ],
+    "shell_only_rule": "Track separately when ONLY an invisible envelope touches the chest: full actual mesh, world and NPC LOS must be clear; engaged near volume clear; positive local rendered geometry within 95mm and >=2 front-facing spaced visible native shirt vertices. No camera clearance exceptions.",
+    "source_sha256": {
+      "camera_lens_audit.gd": "73680bb4ab3e33f4f166581a492d70b3b32d36984af661067137a459c3f4617a",
+      "district_camera_shell.gd": "026c5dee3d7f62a525f80079f4aa357c72b361a9463fb37a46f76ea07e6c9ea9",
+      "follow_camera.gd": "d923c4f3af55a2948da2130e67176dd4e6f8138eea85d8e40b3930273fad03b9",
+      "player.gd": "9f9402eeeaaeffefa789c26340877730c5c47769d7102c4cdee49c914f3f8e0c",
+      "verify_player_camera.gd": "432aa6c7fda1254e00b1772cec80090c862f1f691c8585af7e0370fd63a50f7e"
+    },
+    "tick_observations": 3576
+  },
+  "additional_route": {
+    "embedded_endpoint_rule": "Only a chest within 12mm of the actual GLB surface may use a fully clear endpoint <=12mm along its normal; two different camera-facing actual shirt vertices spaced >55mm must also be visible. Never applied to camera/near plane.",
+    "engine": "4.6.1-stable (official)",
+    "failure_counts": {},
+    "first_examples": [],
+    "incl_immediate_observations": 942,
+    "physics_hz": 60,
+    "runs": [
+      {
+        "authored_chest_center_blocked_observations": 30,
+        "embedded_chest_alternate_ticks": 29,
+        "embedded_chest_alternatives": 30,
+        "max_endpoint_offset_mm": 8.0,
+        "min_separated_skin_witnesses": 15,
+        "mode_observations": [
+          716,
+          206,
+          20
+        ],
+        "oracle_triangles": 249086,
+        "raw_chest_center_blocked_observations": 30,
+        "raw_chest_center_blocked_ticks": 29,
+        "seed": 3,
+        "shell_only_visible_shirt_observations": 0,
+        "shirt_vertex_samples": 80,
+        "stages": {
+          "inhabited_overpass": {
+            "at": "(-18.00417, 2.155793, -8.602676)",
+            "nominal_hits": 56,
+            "travel_m": 1.97555494308472
+          },
+          "open": {
+            "at": "(20.86544, 2.504967, -17.00892)",
+            "camera_back": "(0.0, 0.0, -1.0)",
+            "far_frame_height": 0.337444814046224,
+            "far_m": 3.28704500198364,
+            "first_height_m": 1.59999990463257,
+            "near_frame_height": 0.580436282687717,
+            "near_m": 2.09690523147583,
+            "rest_jitter_m": 0.0
+          },
+          "outward_recovery": {
+            "end_m": 3.2830982208252,
+            "max_backstep_m": 0.0,
+            "max_out_step_m": 0.133535742759705,
+            "start_m": 1.76118111610413
+          },
+          "projecting_window_sill": {
+            "at": "(-0.3425, 2.280173, -10.83333)",
+            "lip_world": "(-1.7525, 3.562096, -10.83333)",
+            "ticks_direct_boom_hits_visible_skin": 47
+          },
+          "real_right_angle": {
+            "approach": "(7.25, 1.659353, -0.25)",
+            "blocked_nominal_frames": 105,
+            "district": "market",
+            "joint": "(9.0, 1.653086, -2.0)",
+            "min_chest_m": 1.48516547679901,
+            "out1": "(0.0, 0.0, -1.0)",
+            "out2": "(1.0, 0.0, 0.0)",
+            "recovered_chest_m": 3.18374824523926,
+            "walked_m": 2.06845633988269
+          },
+          "rendered_awning": {
+            "asset": "EntryAwning",
+            "feet": "(2.669, 1.014518, 7.375)",
+            "nominal_hits": 85,
+            "out_to_street": "(-1.0, 0.0, -0.0)"
+          },
+          "ultrawide_corner": {
+            "actual_viewport": "(2520.0, 900.0)",
+            "between_tick_keys": 5,
+            "nominal_hits": 99,
+            "pitch_max_deg": 57.8618955185397,
+            "pitch_min_deg": -73.9047137822027
+          }
+        },
+        "triangle_instances": 380
+      }
+    ],
+    "scope": "Full offline Main; real native art and CharacterBody walking; static visual triangles near the routes; main camera frustum/LOS and skinned witnesses, not pixel-perfect or exhaustive over every seed.",
+    "seeds": [
+      3
+    ],
+    "shell_only_rule": "Track separately when ONLY an invisible envelope touches the chest: full actual mesh, world and NPC LOS must be clear; engaged near volume clear; positive local rendered geometry within 95mm and >=2 front-facing spaced visible native shirt vertices. No camera clearance exceptions.",
+    "source_sha256": {
+      "camera_lens_audit.gd": "73680bb4ab3e33f4f166581a492d70b3b32d36984af661067137a459c3f4617a",
+      "district_camera_shell.gd": "026c5dee3d7f62a525f80079f4aa357c72b361a9463fb37a46f76ea07e6c9ea9",
+      "follow_camera.gd": "d923c4f3af55a2948da2130e67176dd4e6f8138eea85d8e40b3930273fad03b9",
+      "player.gd": "9f9402eeeaaeffefa789c26340877730c5c47769d7102c4cdee49c914f3f8e0c",
+      "verify_player_camera.gd": "432aa6c7fda1254e00b1772cec80090c862f1f691c8585af7e0370fd63a50f7e"
+    },
+    "tick_observations": 894
+  },
+  "matched_wall_presses": {
+    "authored_triangles": 730376,
+    "by_view": {
+      "0": {
+        "authored_center_blocked": 34,
+        "frames": 672,
+        "garment_substitutions": 34,
+        "globally_hidden_frames": 0,
+        "max_endpoint_m": 0.008,
+        "min_chest_distance_m": 1.40401148796082,
+        "raw_chest_blocked": 35,
+        "shell_only": 1
+      },
+      "1": {
+        "authored_center_blocked": 16,
+        "frames": 672,
+        "garment_substitutions": 16,
+        "globally_hidden_frames": 0,
+        "max_endpoint_m": 0.004,
+        "min_chest_distance_m": 1.032790184021,
+        "raw_chest_blocked": 16,
+        "shell_only": 0
+      }
+    },
+    "first_examples": {},
+    "flags": {},
+    "frames": 1344,
+    "sections": 48,
+    "seed": 1703
+  },
+  "architecture": {
+    "seeds": [
+      "1",
+      "1703"
+    ],
+    "rays_through_visible_geometry": 1740,
+    "before_camera_hits": 0,
+    "after_camera_hits": 1740,
+    "open_passages": 4,
+    "game_collision": {
+      "bank_present": [
+        true,
+        true
+      ],
+      "normal_and_logic": [
+        "e65d31964d441726e441d79ddcd651eb88f45db87202cb83a82bba2df97b3a64",
+        "e65d31964d441726e441d79ddcd651eb88f45db87202cb83a82bba2df97b3a64"
+      ],
+      "shape_counts": [
+        720,
+        720
+      ],
+      "shape_fingerprint_equal": true
+    }
+  },
+  "film": {
+    "blocked_straight_ticks": 138,
+    "clear_pivot_to_lens_m": 3.24999976158142,
+    "closest_to_corner_m": 0.417453944683075,
+    "max_corner_reframe_deg": 162.581929795157,
+    "modes": [
+      0,
+      1,
+      2
+    ],
+    "seed": 1703,
+    "valid": true,
+    "walked_m": 13.7254659400787,
+    "wall_pivot_to_lens_m": 2.79097151756287,
+    "file": "quarter-1703.mp4",
+    "sha256": "cb16f99d074111156d7b75791ed74760dafa2e419ad942f5f002f19771017555"
+  },
+  "paired_matches": {
+    "new_source_fingerprint": "9aec160919d7aa115f119c26af55f0a5a9d3f121e82bf2f6fa9cd4147f2a0ca7",
+    "previous_source_fingerprint": "7d0fb604478b76e2f2530fcf990f46904c4b0e85c2e323b3a64ff8aefa0c285a",
+    "seeds": [
+      296289651,
+      604631668,
+      1783410370,
+      2051618606,
+      1724360010,
+      1682059644,
+      1355162583,
+      2017979438,
+      212148176,
+      995545394
+    ],
+    "total": {
+      "trials": 450,
+      "antagonist": 166,
+      "player": 284,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.3688888888888889
+    },
+    "changes_to_outcome_or_reason": [],
+    "number_of_changed_durations_over_0_005s": 0,
+    "integrity_failures": [],
+    "threshold_passed": true,
+    "raw_sha256": {
+      "paired-296289651.json": "cf09251ebdd103fb03be64e7e072ffa08f621c5db7c3e744ac615f5cf9781fb8",
+      "paired-604631668.json": "9c013d84259740a9630dfd0d5d8b83e9ee0c4d19728d7ef10db05946d67dea02",
+      "paired-1783410370.json": "3200326b9a62e16ea4674f6a091f01fb92f65afded183084efaf6d5b0072cec9",
+      "paired-2051618606.json": "7b90e2d812dde162d1d63af7cd41b277951460efa7b186417b53bdf6dbbefd21",
+      "paired-1724360010.json": "339bf11a9a368ed0332bef6d1847b0c08348c1b7018547ad5659898856efc008",
+      "paired-1682059644.json": "ae4286f2df997b8916230703502001e1e32b92183cb29c7341b4453b8031ba99",
+      "paired-1355162583.json": "589193087f26a1987ae61c0e28acc78172e3626ff5bd1635aad237b603c769b0",
+      "paired-2017979438.json": "7896f09fc5a09fd1c9c00b8be98969bf8bbeeb63deee4608da00890ef39f2e32",
+      "paired-212148176.json": "991cba4a7bd4bdcf31cf23161b0c0329da63b9b0e83f9e800bc07f922b6d9fa4",
+      "paired-995545394.json": "5aa1c6f14696fa1abd523c7335cb14b2a8945ccd66490bd7827cd719c1dac808"
+    }
+  }
+}

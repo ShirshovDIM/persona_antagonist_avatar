@@ -46,6 +46,21 @@ class PrivateTests(unittest.TestCase):
         self.send("/circle",uid=77);self.send("/say",uid=51,kind="supergroup")
         self.assertFalse(self.api.mock_calls);self.assertIsNone(self.dm.secret)
 
+    def test_pairing_diagnostic_does_not_reveal_or_accept_bad_or_forwarded_codes(self):
+        self.send("привет");self.send("/start "+self.code,forward_origin={"type":"user"})
+        self.assertEqual(self.dm.pairing,"awaiting-start")
+        self.send("/start");self.assertEqual(self.dm.pairing,"start-without-code")
+        self.send("/start "+"z"*32);self.assertEqual(self.dm.pairing,"start-not-matched")
+        self.assertIsNone(self.dm.owner);self.assertFalse(self.api.mock_calls)
+        self.pair();self.assertEqual(self.dm.pairing,"welcomed")
+
+    def test_notice_must_reach_telegram_before_pairing(self):
+        self.dm.responder=Mock()
+        self.api.call.side_effect=OSError("synthetic")
+        with self.assertRaises(OSError):self.send("/start "+self.code)
+        self.assertIsNone(self.dm.owner);self.assertEqual(self.dm.pairing,"notice-unconfirmed")
+        self.api.call.side_effect=None;self.pair();self.assertEqual(self.dm.pairing,"welcomed")
+
     def test_private_chat_uses_plain_messages_but_quotes_user_text_verbatim_on_request(self):
         self.pair(); self.send("/text")
         original="Да — я видел *табличку*… И  точно  помню."

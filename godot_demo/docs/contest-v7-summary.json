@@ -1,0 +1,445 @@
+{
+  "batch": "confirm",
+  "mode": "offline",
+  "complete": true,
+  "eval_version": 7,
+  "fingerprint": "7d0fb604478b76e2f2530fcf990f46904c4b0e85c2e323b3a64ff8aefa0c285a",
+  "eligible": true,
+  "meets_threshold": true,
+  "total": {
+    "trials": 450,
+    "antagonist": 166,
+    "player": 284,
+    "draw": 0,
+    "timeout": 0,
+    "antagonist_rate": 0.3688888888888889
+  },
+  "gates": {
+    "min_b": 135,
+    "max_b": 225,
+    "total_balance": true,
+    "profile_balance": true,
+    "player_access": true,
+    "completion_ok": true,
+    "timeouts": [],
+    "unrecovered_stuck": [],
+    "unchecked_motion_trials": 0,
+    "native_city_ok": true,
+    "non_native_city_trials": 0,
+    "player_wins_by_pair": {
+      "cold": {
+        "record": 20,
+        "witness": 10,
+        "relay": 21,
+        "capture": 16,
+        "trail": 29
+      },
+      "irony": {
+        "record": 20,
+        "witness": 15,
+        "relay": 27,
+        "capture": 19,
+        "trail": 22
+      },
+      "proof": {
+        "record": 17,
+        "witness": 18,
+        "relay": 21,
+        "capture": 7,
+        "trail": 22
+      }
+    },
+    "player_wins_by_seed": {
+      "296289651": 30,
+      "604631668": 30,
+      "1783410370": 25,
+      "2051618606": 25,
+      "1724360010": 31,
+      "1682059644": 27,
+      "1355162583": 33,
+      "2017979438": 25,
+      "212148176": 26,
+      "995545394": 32
+    },
+    "pursuit": {
+      "authentic_catches": 48,
+      "authentic_filings": 17,
+      "routes_escaped": 42,
+      "stamps_delivered": 73
+    },
+    "pursuit_ok": true,
+    "passes": true
+  },
+  "primary": {
+    "total": {
+      "trials": 180,
+      "antagonist": 70,
+      "player": 110,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.3888888888888889
+    },
+    "gates": {
+      "min_b": 54,
+      "max_b": 90,
+      "total_balance": true,
+      "profile_balance": true,
+      "player_access": true,
+      "completion_ok": true,
+      "timeouts": [],
+      "unrecovered_stuck": [],
+      "unchecked_motion_trials": 0,
+      "native_city_ok": true,
+      "non_native_city_trials": 0,
+      "player_wins_by_pair": {
+        "cold": {
+          "record": 8,
+          "witness": 3,
+          "relay": 8,
+          "capture": 7,
+          "trail": 12
+        },
+        "irony": {
+          "record": 8,
+          "witness": 6,
+          "relay": 11,
+          "capture": 7,
+          "trail": 7
+        },
+        "proof": {
+          "record": 6,
+          "witness": 8,
+          "relay": 8,
+          "capture": 2,
+          "trail": 9
+        }
+      },
+      "player_wins_by_seed": {
+        "296289651": 30,
+        "604631668": 30,
+        "1783410370": 25,
+        "2051618606": 25
+      },
+      "pursuit": {
+        "authentic_catches": 20,
+        "authentic_filings": 8,
+        "routes_escaped": 16,
+        "stamps_delivered": 28
+      },
+      "pursuit_ok": true,
+      "passes": true
+    }
+  },
+  "legacy": {
+    "this_batch": {
+      "total": {
+        "trials": 270,
+        "antagonist": 101,
+        "player": 169,
+        "draw": 0,
+        "timeout": 0,
+        "antagonist_rate": 0.37407407407407406
+      },
+      "gates": {
+        "min_b": 81,
+        "max_b": 135,
+        "total_balance": true,
+        "profile_balance": true,
+        "player_access": true,
+        "completion_ok": true,
+        "timeouts": [],
+        "unrecovered_stuck": [],
+        "unchecked_motion_trials": 0,
+        "native_city_ok": true,
+        "non_native_city_trials": 0,
+        "player_wins_by_pair": {
+          "cold": {
+            "record": 20,
+            "witness": 10,
+            "relay": 21
+          },
+          "irony": {
+            "record": 20,
+            "witness": 15,
+            "relay": 27
+          },
+          "proof": {
+            "record": 17,
+            "witness": 18,
+            "relay": 21
+          }
+        },
+        "player_wins_by_seed": {
+          "296289651": 18,
+          "604631668": 19,
+          "1783410370": 15,
+          "2051618606": 14,
+          "1724360010": 18,
+          "1682059644": 16,
+          "1355162583": 19,
+          "2017979438": 15,
+          "212148176": 14,
+          "995545394": 21
+        },
+        "pursuit": null,
+        "pursuit_ok": true,
+        "passes": true
+      }
+    },
+    "primary": {
+      "total": {
+        "trials": 108,
+        "antagonist": 42,
+        "player": 66,
+        "draw": 0,
+        "timeout": 0,
+        "antagonist_rate": 0.3888888888888889
+      },
+      "gates": {
+        "min_b": 33,
+        "max_b": 54,
+        "total_balance": true,
+        "profile_balance": true,
+        "player_access": true,
+        "completion_ok": true,
+        "timeouts": [],
+        "unrecovered_stuck": [],
+        "unchecked_motion_trials": 0,
+        "native_city_ok": true,
+        "non_native_city_trials": 0,
+        "player_wins_by_pair": {
+          "cold": {
+            "record": 8,
+            "witness": 3,
+            "relay": 8
+          },
+          "irony": {
+            "record": 8,
+            "witness": 6,
+            "relay": 11
+          },
+          "proof": {
+            "record": 6,
+            "witness": 8,
+            "relay": 8
+          }
+        },
+        "player_wins_by_seed": {
+          "296289651": 18,
+          "604631668": 19,
+          "1783410370": 15,
+          "2051618606": 14
+        },
+        "pursuit": null,
+        "pursuit_ok": true,
+        "passes": true
+      }
+    }
+  },
+  "ten_map_gate": null,
+  "profiles": {
+    "cold": {
+      "trials": 150,
+      "antagonist": 54,
+      "player": 96,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.36
+    },
+    "irony": {
+      "trials": 150,
+      "antagonist": 47,
+      "player": 103,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.31333333333333335
+    },
+    "proof": {
+      "trials": 150,
+      "antagonist": 65,
+      "player": 85,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.43333333333333335
+    }
+  },
+  "missions": {
+    "record": {
+      "trials": 90,
+      "antagonist": 33,
+      "player": 57,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.36666666666666664
+    },
+    "witness": {
+      "trials": 90,
+      "antagonist": 47,
+      "player": 43,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.5222222222222223
+    },
+    "relay": {
+      "trials": 90,
+      "antagonist": 21,
+      "player": 69,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.23333333333333334
+    },
+    "capture": {
+      "trials": 90,
+      "antagonist": 48,
+      "player": 42,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.5333333333333333
+    },
+    "trail": {
+      "trials": 90,
+      "antagonist": 17,
+      "player": 73,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.18888888888888888
+    }
+  },
+  "policies": {
+    "direct": {
+      "trials": 150,
+      "antagonist": 19,
+      "player": 131,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.12666666666666668
+    },
+    "adaptive": {
+      "trials": 150,
+      "antagonist": 27,
+      "player": 123,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.18
+    },
+    "careful": {
+      "trials": 150,
+      "antagonist": 120,
+      "player": 30,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.8
+    }
+  },
+  "seeds": {
+    "296289651": {
+      "trials": 45,
+      "antagonist": 15,
+      "player": 30,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.3333333333333333
+    },
+    "604631668": {
+      "trials": 45,
+      "antagonist": 15,
+      "player": 30,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.3333333333333333
+    },
+    "1783410370": {
+      "trials": 45,
+      "antagonist": 20,
+      "player": 25,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.4444444444444444
+    },
+    "2051618606": {
+      "trials": 45,
+      "antagonist": 20,
+      "player": 25,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.4444444444444444
+    },
+    "1724360010": {
+      "trials": 45,
+      "antagonist": 14,
+      "player": 31,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.3111111111111111
+    },
+    "1682059644": {
+      "trials": 45,
+      "antagonist": 18,
+      "player": 27,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.4
+    },
+    "1355162583": {
+      "trials": 45,
+      "antagonist": 12,
+      "player": 33,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.26666666666666666
+    },
+    "2017979438": {
+      "trials": 45,
+      "antagonist": 20,
+      "player": 25,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.4444444444444444
+    },
+    "212148176": {
+      "trials": 45,
+      "antagonist": 19,
+      "player": 26,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.4222222222222222
+    },
+    "995545394": {
+      "trials": 45,
+      "antagonist": 13,
+      "player": 32,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.28888888888888886
+    }
+  },
+  "outcome_reasons": {
+    "original_delivered": 50,
+    "copy_sealed": 39,
+    "accounts_matched": 43,
+    "signal_received": 69,
+    "player_escaped": 42,
+    "player_caught": 48,
+    "trail_delivered": 73,
+    "original_countersigned": 7,
+    "version_published": 28,
+    "trail_filed": 17,
+    "two_sources_certified": 34
+  },
+  "integrity_failures": [],
+  "player_motion_median_m": 52.304,
+  "proactive_trials": 450,
+  "trials_with_ant_work": 307,
+  "witnessed_irony_receipts": 77,
+  "two_phase_receipts": 343,
+  "cold_verified_seals": 39,
+  "proof_verified_comparisons": 34,
+  "player_independent_submissions": 7,
+  "numbered_tag_observations": 23,
+  "numbered_tag_captures": 11,
+  "trials_with_player_choice": 449,
+  "trials_with_counter_input": 43,
+  "trials_with_accepted_counter": 43,
+  "trials_with_effective_counter": 43,
+  "trials_with_physical_replan": 16
+}

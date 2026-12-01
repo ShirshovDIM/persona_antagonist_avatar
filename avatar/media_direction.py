@@ -130,6 +130,19 @@ class MediaDirection:
         self._previous_media = False
         return "text"
 
+    def reserve_egg(self, *, enabled=True):
+        """An authored visual beat is not random, but shares the normal automatic budgets."""
+        now=self._clock()
+        for q in (self._auto_media,self._auto_circles):
+            while q and now-q[0]>=WINDOW_SECONDS:q.popleft()
+        if (not enabled or self._previous_media or len(self._auto_circles)>=AUTO_CIRCLES_PER_HOUR
+                or len(self._auto_media)>=AUTO_MEDIA_PER_HOUR
+                or self._last_media_at is not None and now-self._last_media_at<COOLDOWN_SECONDS):
+            self._text()
+            return False
+        self._auto_media.append(now);self._auto_circles.append(now);self._reserve(now)
+        return True
+
     def choose(self, line: str, answer: str, choice: _Guarded | str | None = None, *,
                requested: str | None = None, kind: str = "dialogue",
                enabled: bool = True) -> Output:

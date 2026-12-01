@@ -1,0 +1,98 @@
+{
+  "inverse_bind_matrices_sha256": "448fba6c59a9fcc05abd9e633142afe32234e52c4237d6f40b512cfae8a0ad81",
+  "schema": 2,
+  "source": "exports/game21-character-fit-v6/Antagonist_Modular_GAME21_Fit_v6.glb",
+  "sha256": "471fe157987df03efce35a0685fc680ee0becfb83dededa371504a5fe07300ec",
+  "release_index_sha256": "9246d38607fcbf5f92c6667c930be2917f3754547291565bf900831910a41cc9",
+  "assembler": "tools/character_fit_v6/assemble_v6.py",
+  "skin_profile": "weathered",
+  "reference_height_m": 1.8032000064849854,
+  "uniform_scale_baked": 1.0,
+  "looks": [
+    {
+      "file": "look_b.glb",
+      "family": "GAME21",
+      "modules": [
+        "00_B_BRUTE"
+      ],
+      "sha256": "28601976499a8287b0d2f184c1ebdd7fc4d04be3ce5974193b9760a0395ac577",
+      "release_file": "models/01_brute.glb"
+    },
+    {
+      "file": "runner.glb",
+      "family": "GAME21",
+      "modules": [
+        "head_native",
+        "eyes_brown",
+        "brows_natural",
+        "hair_short",
+        "torso_halfzip02",
+        "arm_l_halfzip02",
+        "arm_r_halfzip02",
+        "hand_l",
+        "hand_r",
+        "lower_jogger02",
+        "footwear_hiker02_l",
+        "footwear_hiker02_r"
+      ],
+      "sha256": "8ce960b0ad1c24e572e6bf2e72f9480c3acb04c2dd09890ba434626843fa37b7"
+    },
+    {
+      "file": "local_crew.glb",
+      "family": "GAME21",
+      "modules": [
+        "head_native",
+        "eyes_brown",
+        "brows_natural",
+        "scout_cap",
+        "torso_crew",
+        "arm_l_crew",
+        "arm_r_crew",
+        "hand_l",
+        "hand_r",
+        "lower_cargo",
+        "footwear_work_l",
+        "footwear_work_r"
+      ],
+      "sha256": "f959edbf3462efcfa3b305363d0efdb2c5406c91c2c678c7309c461d11ed30a8"
+    },
+    {
+      "file": "local_henley.glb",
+      "family": "GAME21",
+      "modules": [
+        "head_native",
+        "eyes_brown",
+        "brows_natural",
+        "hair_short",
+        "torso_henley",
+        "arm_l_henley",
+        "arm_r_henley",
+        "hand_l",
+        "hand_r",
+        "lower_industrial02",
+        "footwear_chelsea02_l",
+        "footwear_chelsea02_r"
+      ],
+      "sha256": "b393b0428d840b29565f190cf23f50976690620d69b866ff94127ff69a498f22"
+    },
+    {
+      "file": "local_field.glb",
+      "family": "GAME21",
+      "modules": [
+        "head_native",
+        "eyes_brown",
+        "brows_natural",
+        "scout_cap",
+        "torso_rolled",
+        "arm_l_rolled",
+        "arm_r_rolled",
+        "hand_l",
+        "hand_r",
+        "lower_industrial02",
+        "footwear_field_l",
+        "footwear_field_r"
+      ],
+      "sha256": "8e66e5ff60c061447597689827ae012d1d9efb70f00cb81ae5149be5ca650b59"
+    }
+  ]
+}

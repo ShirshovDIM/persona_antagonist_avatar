@@ -18,7 +18,8 @@ import time
 import unicodedata
 
 from .director import Choice
-from . import dialogue_v2, speech_style, turn_order, visible_dialogue
+from . import dialogue_v2, egg_notes, social_play, speech_style, turn_order, visible_dialogue
+from .media_direction import wants_text
 
 
 INVITE_SECONDS = 10 * 60
@@ -63,19 +64,28 @@ class _Pending:
 
 
 @dataclass(slots=True)
+class _Delivered:
+    stamp: float
+    pairs: tuple[tuple[str, str], ...]
+    prop: str  # blank for recall, serious turns, etc., even if pairs includes an earlier joke
+
+
+@dataclass(slots=True)
 class _Room:
     owner: int
     activated_at: int
     last_id: int
     # Exact scope in the outer map; both author and answered bot message in this map.
-    history: OrderedDict[tuple[int, int], tuple[float, tuple[tuple[str, str], ...]]] = field(
-        default_factory=OrderedDict, repr=False
-    )
+    history: OrderedDict[tuple[int, int], _Delivered] = field(default_factory=OrderedDict, repr=False)
+    # Tone requests apply even to a different /ask branch *by this speaker*.
+    # No text, nicknames or cross-topic profiles; same RAM budget as the branches.
+    tones: OrderedDict[int, tuple[float, str]] = field(default_factory=OrderedDict, repr=False)
+    eggs: egg_notes.EggBook = field(default_factory=egg_notes.EggBook,repr=False)
 
 
 class GroupRooms:
     def __init__(self, binding, api, *, bot_id, username, owner, can_join=True,
-                 clock=time.monotonic, wall=time.time):
+                 clock=time.monotonic, wall=time.time, enlist=None, dismiss=None, capacity=MAX_SCOPES):
         if type(bot_id) is not int or bot_id <= 0:
             raise ValueError("Invalid bot identity.")
         if not isinstance(username, str) or not re.fullmatch(r"[A-Za-z0-9_]{5,32}", username):
@@ -87,6 +97,7 @@ class GroupRooms:
         self.username = username.lower()
         self._owner = owner
         self._can_join = bool(can_join)
+        self._enlist,self._dismiss,self._capacity = enlist,dismiss,capacity
         self._clock, self._wall = clock, wall
         self._started = int(wall())
         self._lock = RLock()
@@ -186,19 +197,27 @@ class GroupRooms:
         uid = user.get("id") if isinstance(user, dict) else None
         return uid if type(uid) is int and uid > 0 else None
 
-    def _verified_member(self, chat_id, owner):
+    def verified_admin(self, chat_id, accepts):
         try:
             admins = self.api.call("getChatAdministrators", {"chat_id": chat_id})
             if not isinstance(admins, list):
                 return False
             ids = {self._admin_id(item) for item in admins}
-            if None in ids or owner not in ids or self.bot_id in ids:
+            owner=next((uid for uid in ids if uid is not None and accepts(uid)),None)
+            if None in ids or owner is None or self.bot_id in ids:
                 return False
             me = self.api.call("getChatMember", {"chat_id": chat_id, "user_id": self.bot_id})
         except (self.app.TelegramError, OSError):
             return False
         user = me.get("user") if isinstance(me, dict) and me.get("status") == "member" else None
-        return isinstance(user, dict) and type(user.get("id")) is int and user["id"] == self.bot_id
+        return owner if isinstance(user, dict) and type(user.get("id")) is int and user["id"] == self.bot_id else None
+
+    def _verified_member(self, chat_id, owner):
+        return self.verified_admin(chat_id,lambda uid:uid==owner)==owner
+
+    def restore(self,scope,owner,date,mid):
+        # Called only after a persisted operator grant AND a fresh Telegram admin/member check.
+        if scope not in self._rooms:self._rooms[scope]=_Room(owner,date,mid-1)
 
     def _activate(self, arg, scope, uid, mid, date, owner):
         pending = self._pending
@@ -211,10 +230,11 @@ class GroupRooms:
         # An otherwise valid owner's activation consumes the credential, even
         # when admin status or capacity later fails. Never quote or forward it.
         self._pending = None
-        if scope in self._rooms or len(self._rooms) >= MAX_SCOPES:
+        if scope in self._rooms or len(self._rooms) >= self._capacity:
             return
         if not self._verified_member(scope[0], uid):
             return
+        if self._enlist and not self._enlist(scope,date):return
         self._rooms[scope] = _Room(uid, date, mid)
         self._text(self._dest(scope),
                    f"Подключён только здесь. /ask@{self.username} — вопрос; "
@@ -273,16 +293,25 @@ class GroupRooms:
                 raise  # No second send after an ambiguous upload.
             return self._pilot._respond("text", answer, dest, work)
 
-    def _dispatch(self, room, scope, uid, prior, mid, mode, line, now):
-        for key, (stamp, _) in tuple(room.history.items()):
-            if now - stamp >= HISTORY_SECONDS:
+    def _dispatch(self, room, scope, uid, prior, mid, mode, line, now, *, natural=False, egg_anchor=None):
+        for key, delivered in tuple(room.history.items()):
+            if now - delivered.stamp >= HISTORY_SECONDS:
                 del room.history[key]
         entry = room.history.get((uid, prior))
-        history = entry[1] if entry else ()
+        history = entry.pairs if entry else ()
         dest = self._dest(scope, mid)
         rules = self.b.stage.rules
         clean = rules._clean(line, 600)
         guard = dialogue_v2.classify_guard(rules, line)
+        for speaker,(stamp,_) in tuple(room.tones.items()):
+            if now - stamp >= HISTORY_SECONDS:
+                del room.tones[speaker]
+        preference = social_play.preference(clean)
+        if preference and (preference == "quiet" or guard is None):
+            room.tones[uid] = (now, preference)
+            room.tones.move_to_end(uid)
+            while len(room.tones) > HISTORY_BRANCHES:
+                room.tones.popitem(last=False)
         if guard is None or guard in dialogue_v2.BIO_GUARDS:
             # Literal recall is local and read-only, even under a media command.
             # Re-anchor the same history at its reply without retaining a quote
@@ -296,15 +325,43 @@ class GroupRooms:
                 if history:
                     self._remember(room, uid, result, now, history)
                 return
+        if guard is None:
+            beat=room.eggs.choose(line,uid,now,egg_anchor,group=True,quiet=room.tones.get(uid,(0,""))[1]=="quiet",
+                                  replay=not natural and mode=="circle")
+            if beat:
+                desired=("circle" if natural else mode) if beat.clip and not wants_text(line) else "text"
+                fmt=self._format(desired,now,None)
+                if fmt=="say":
+                    delivered=beat.spoken or beat.text
+                    with TemporaryDirectory(prefix="fb-group-egg-") as tmp:
+                        result=self._respond("say",delivered,dest,Path(tmp))
+                else:
+                    result,delivered=egg_notes.send(self.api,dest,beat,fmt=="circle",self.app.TelegramError)
+                room.eggs.delivered(beat,uid,result,now,egg_anchor,group=True)
+                self._remember(room,uid,result,now,(*history,(line,delivered))[-HISTORY_TURNS:])
+                return
+        else:
+            room.eggs.boundary(line,uid,now)
         initial = self.b.current.set(Choice(self.b.fallback, "групповая реплика"))
         try:
             try:
-                answer = self.app.clip_reply(speech_style.delivery(self.b.reply(line, history)))
+                prop, other = "", False
+                if not history:
+                    # Only *our delivered* message in this very scope is an anchor.
+                    # A fresh /ask may continue the speaker's last bit, never anyone else's.
+                    for (author,out_id),delivered in reversed(room.history.items()):
+                        if (prior is not None and out_id == prior) or (prior is None and author == uid):
+                            prop = delivered.prop
+                            other = author != uid
+                            break
+                with social_play.group_scope(prop, room.tones.get(uid, (0,""))[1], other):
+                    answer = self.app.clip_reply(speech_style.delivery(self.b.reply(line, history)))
             except self.app.persona.PersonaError:
                 self._text(dest, self.app.UNAVAILABLE)
                 return
             guard = guard or self.b.current.get().guard
             if guard == "stop":
+                room.tones.pop(uid, None)
                 for key in tuple(room.history):
                     if key[0] == uid:
                         del room.history[key]
@@ -314,15 +371,17 @@ class GroupRooms:
             with TemporaryDirectory(prefix="fb-group-") as tmp:
                 result = self._respond(mode, answer, dest, Path(tmp))
             if guard is None:
-                self._remember(room, uid, result, now, (*history, (line, answer))[-HISTORY_TURNS:])
+                beat = getattr(self.b.current.get(), "beat", None)
+                prop = social_play.public_prop((line, answer)) if beat and beat.playful else ""
+                self._remember(room, uid, result, now, (*history, (line, answer))[-HISTORY_TURNS:], prop)
         finally:
             self.b.current.reset(initial)
 
     @staticmethod
-    def _remember(room, uid, result, now, history):
+    def _remember(room, uid, result, now, history, prop=""):
         out_id = result.get("message_id") if isinstance(result, dict) else None
         if type(out_id) is int and out_id > 0:
-            room.history[(uid, out_id)] = (now, history)
+            room.history[(uid, out_id)] = _Delivered(now, history, prop)
             while len(room.history) > HISTORY_BRANCHES:
                 room.history.popitem(last=False)
 
@@ -350,6 +409,7 @@ class GroupRooms:
             if name == "groupoff":
                 if uid == owner and not line:
                     del self._rooms[scope]
+                    if self._dismiss:self._dismiss(scope)
                     self._text(self._dest(scope, mid), "Здесь отключён.")
                 return
             if name is not None and name not in _RESPONSE_MODES:
@@ -366,4 +426,6 @@ class GroupRooms:
             if not line:
                 self._text(self._dest(scope, mid), "Добавьте вопрос после команды.")
                 return
-            self._dispatch(room, scope, uid, prior, mid, _RESPONSE_MODES.get(name, "text"), line[:600], now)
+            anchor=prior if prior is not None or "reply_to_message" not in message else -1
+            self._dispatch(room, scope, uid, prior, mid, _RESPONSE_MODES.get(name, "text"), line[:600], now,
+                           natural=name is None, egg_anchor=anchor)

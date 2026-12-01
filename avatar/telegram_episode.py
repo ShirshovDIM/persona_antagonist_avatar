@@ -44,9 +44,10 @@ class _Button:
 
 class PanelEpisode:
     """RAM-only state for the owner of one private Telegram session."""
-    def __init__(self, api, stage, error, *, clock=time.monotonic, sleep=time.sleep):
+    def __init__(self, api, stage, error, *, clock=time.monotonic, sleep=time.sleep, actor_take=None):
         self._api, self._stage, self._error = api, stage, error
         self._clock, self._sleep = clock, sleep
+        self._actor_take = actor_take
         self.clear()
 
     def clear(self):
@@ -58,7 +59,10 @@ class PanelEpisode:
 
     def _take(self, uid, mode):
         try:
-            self._api.upload("sendVideoNote", "video_note", self._stage.stocks[mode], "video/mp4", {"chat_id": uid})
+            if self._actor_take is None:
+                self._api.upload("sendVideoNote", "video_note", self._stage.stocks[mode], "video/mp4", {"chat_id": uid})
+            else:
+                self._actor_take(uid,mode)
             return
         except OSError:
             pass

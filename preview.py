@@ -16,7 +16,7 @@ import sys
 from typing import ClassVar, TextIO
 import unicodedata
 
-from avatar import dialogue_v2
+from avatar import dialogue_v2, social_play
 from avatar.lore_catalog import CatalogError
 
 
@@ -38,6 +38,7 @@ _DEMO = (
 @dataclass(frozen=True, slots=True)
 class _DemoChoice:
     mode: str
+    beat: social_play.Beat | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -86,12 +87,13 @@ def replies(lines: Iterable[str], *, mode: str = "cold") -> Iterator[str]:
     if mode not in MODES:
         raise ValueError("Unknown preview mode.")
     history: deque[tuple[str, str]] = deque(maxlen=_HISTORY)
-    choice = _DemoChoice(mode)
     for raw in lines:
         line = _ENGINE._clean(raw)
         if not line:
             continue
         guard = dialogue_v2.classify_guard(_ENGINE, line)
+        beat = None if guard else social_play.read(line, tuple(history))
+        choice = _DemoChoice(mode, beat)
         response = dialogue_v2.reply(_ENGINE, line, tuple(history), choice,
                                      offline=True, scene_id=None)
         answer = _ENGINE._clean(response, _OUTPUT) or _EMPTY_REPLY

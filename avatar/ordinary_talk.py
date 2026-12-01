@@ -15,6 +15,14 @@ _TRUST = re.compile(r"\b(?:ты|вы)\s+(?:мне\s+вер\w*|вер\w*\s+мне
 
 
 def reply(line,pairs):
+    # Real requests about the terms of the conversation need a real answer,
+    # even after a winning joke and with no model available in a group.
+    if re.search(r"\bможно(?: ли)?\b[^.!?]{0,60}\b(?:переспросить|переформулировать|уточнить|поправиться)\b",line,re.I):
+        return ("Да. Если я не понял, переспрошу, а не буду решать за вас." if re.search(r"\bза меня|я имел[аи]? в виду\b",line,re.I)
+                else "Конечно. Лучше спросить ещё раз, чем сделать вид, что мы поняли друг друга.")
+    if (re.search(r"\b(?:если я передумаю|я передумал[аи]?|поменяю мнение)\b",line,re.I)
+            and re.search(r"\bможно\b[^!?]{0,45}\b(?:сказать|передумать|признать)\b",line,re.I)):
+        return "Да. Скажите как есть. Я тоже могу передумать."
     if _MASK.fullmatch(line):
         return "Маска помогает. Но мы пока просто разговариваем."
     if _TRUST.search(line) and re.search(r"\bсвидетел\w*\b",line,re.I):

@@ -1,0 +1,364 @@
+{
+  "actors": 10,
+  "actors_sheets": [
+    {
+      "actor": "B",
+      "bones": 21,
+      "corrective_peak": {
+        "b_walk.tres": {
+          "anatomy_hand_l": 0.0,
+          "anatomy_hand_r": 0.0,
+          "jacket": 0.0
+        },
+        "jog_04.tres": {
+          "anatomy_hand_l": 1.0,
+          "anatomy_hand_r": 1.0,
+          "jacket": 0.977403104305267
+        },
+        "run_05.tres": {
+          "anatomy_hand_l": 1.0,
+          "anatomy_hand_r": 1.0,
+          "jacket": 0.984870851039886
+        }
+      },
+      "height_m": 1.80320000648499,
+      "idle_sole_m": 0.0,
+      "max_bind_error": 0.0,
+      "max_corrective_error": 0.0,
+      "max_source_position_error_m": 0.0,
+      "max_source_rotation_error_rad": 0.000000341184517083093,
+      "meshes": 21,
+      "preset": "look_b",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sole_min_max_m": {
+        "b_walk.tres": [
+          -0.0000550001859664917,
+          -0.00000472515329996703
+        ],
+        "jog_04.tres": [
+          -0.000616826347076604,
+          0.061051649944015
+        ],
+        "run_05.tres": [
+          -0.00121919942755688,
+          0.0515969172120094
+        ]
+      }
+    },
+    {
+      "actor": "citizen_1",
+      "bones": 21,
+      "corrective_peak": {
+
+      },
+      "height_m": 1.83660905619763,
+      "idle_sole_m": 0.0000379763984004189,
+      "max_bind_error": 0.0,
+      "max_corrective_error": 0.0,
+      "max_source_position_error_m": 0.0,
+      "max_source_rotation_error_rad": 0.000000341184517083093,
+      "meshes": 14,
+      "preset": "local_crew",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sole_min_max_m": {
+        "b_walk.tres": [
+          -0.0000579729676246643,
+          0.000361527196995226
+        ],
+        "jog_04.tres": [
+          -0.000471166999412187,
+          0.0601442396283032
+        ],
+        "run_05.tres": [
+          -0.0012099355020867,
+          0.052398145198822
+        ]
+      }
+    },
+    {
+      "actor": "citizen_2",
+      "bones": 21,
+      "corrective_peak": {
+
+      },
+      "height_m": 1.82258016855796,
+      "idle_sole_m": -0.0000000677474771282327,
+      "max_bind_error": 0.0,
+      "max_corrective_error": 0.0,
+      "max_source_position_error_m": 0.0,
+      "max_source_rotation_error_rad": 0.000000359967913254878,
+      "meshes": 14,
+      "preset": "local_henley",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sole_min_max_m": {
+        "b_walk.tres": [
+          -0.00252924859523773,
+          0.000154072906495273
+        ],
+        "jog_04.tres": [
+          -0.000739632544321855,
+          0.052964055309092
+        ],
+        "run_05.tres": [
+          -0.0079912543296814,
+          0.0474938601255417
+        ]
+      }
+    },
+    {
+      "actor": "citizen_3",
+      "bones": 21,
+      "corrective_peak": {
+
+      },
+      "height_m": 1.83664708996072,
+      "idle_sole_m": -0.0000000567216731361953,
+      "max_bind_error": 0.0,
+      "max_corrective_error": 0.0,
+      "max_source_position_error_m": 0.0,
+      "max_source_rotation_error_rad": 0.000000299602277209488,
+      "meshes": 16,
+      "preset": "local_field",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sole_min_max_m": {
+        "b_walk.tres": [
+          -0.0000766739249229431,
+          -0.00000537755076646107
+        ],
+        "jog_04.tres": [
+          -0.000752095050615131,
+          0.0579718551602619
+        ],
+        "run_05.tres": [
+          -0.00121697072243543,
+          0.0397287979722023
+        ]
+      }
+    },
+    {
+      "actor": "citizen_4",
+      "bones": 21,
+      "corrective_peak": {
+
+      },
+      "height_m": 1.83660905619763,
+      "idle_sole_m": 0.0000379763984004189,
+      "max_bind_error": 0.0,
+      "max_corrective_error": 0.0,
+      "max_source_position_error_m": 0.0,
+      "max_source_rotation_error_rad": 0.000000276199557447399,
+      "meshes": 14,
+      "preset": "local_crew",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sole_min_max_m": {
+        "b_walk.tres": [
+          -0.000273041427135468,
+          0.000274074656380963
+        ],
+        "jog_04.tres": [
+          -0.000548494032372115,
+          0.0552101389322859
+        ],
+        "run_05.tres": [
+          -0.00140645945904572,
+          0.0436036884784698
+        ]
+      }
+    },
+    {
+      "actor": "citizen_5",
+      "bones": 21,
+      "corrective_peak": {
+
+      },
+      "height_m": 1.82258016855796,
+      "idle_sole_m": -0.0000000677474771282327,
+      "max_bind_error": 0.0,
+      "max_corrective_error": 0.0,
+      "max_source_position_error_m": 0.0,
+      "max_source_rotation_error_rad": 0.000000277402847359554,
+      "meshes": 14,
+      "preset": "local_henley",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sole_min_max_m": {
+        "b_walk.tres": [
+          -0.00252165645360947,
+          0.000271461718480026
+        ],
+        "jog_04.tres": [
+          -0.000425800150290589,
+          0.0584483336634989
+        ],
+        "run_05.tres": [
+          -0.00671584904193878,
+          0.0542890429496765
+        ]
+      }
+    },
+    {
+      "actor": "citizen_6",
+      "bones": 21,
+      "corrective_peak": {
+
+      },
+      "height_m": 1.83664708996072,
+      "idle_sole_m": -0.0000000567216731361953,
+      "max_bind_error": 0.0,
+      "max_corrective_error": 0.0,
+      "max_source_position_error_m": 0.0,
+      "max_source_rotation_error_rad": 0.000000359196036470167,
+      "meshes": 16,
+      "preset": "local_field",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sole_min_max_m": {
+        "b_walk.tres": [
+          -0.0000864645329633484,
+          -0.00000914320090550369
+        ],
+        "jog_04.tres": [
+          -0.00068190962990497,
+          0.0635688411035185
+        ],
+        "run_05.tres": [
+          -0.00119516935700842,
+          0.0456475019454956
+        ]
+      }
+    },
+    {
+      "actor": "citizen_7",
+      "bones": 21,
+      "corrective_peak": {
+
+      },
+      "height_m": 1.83660905619763,
+      "idle_sole_m": 0.0000379763984004189,
+      "max_bind_error": 0.0,
+      "max_corrective_error": 0.0,
+      "max_source_position_error_m": 0.0,
+      "max_source_rotation_error_rad": 0.000000382545778165878,
+      "meshes": 14,
+      "preset": "local_crew",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sole_min_max_m": {
+        "b_walk.tres": [
+          -0.0000694245100021362,
+          0.000326355889868957
+        ],
+        "jog_04.tres": [
+          -0.000845048265444515,
+          0.0572511725476959
+        ],
+        "run_05.tres": [
+          -0.0012469296290627,
+          0.0479476228356361
+        ]
+      }
+    },
+    {
+      "actor": "citizen_8",
+      "bones": 21,
+      "corrective_peak": {
+
+      },
+      "height_m": 1.82258016855796,
+      "idle_sole_m": -0.0000000677474771282327,
+      "max_bind_error": 0.0,
+      "max_corrective_error": 0.0,
+      "max_source_position_error_m": 0.0,
+      "max_source_rotation_error_rad": 0.000000344846000643884,
+      "meshes": 14,
+      "preset": "local_henley",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sole_min_max_m": {
+        "b_walk.tres": [
+          -0.00242416560649872,
+          0.0000300811394540745
+        ],
+        "jog_04.tres": [
+          -0.000450304299328241,
+          0.0556119413235449
+        ],
+        "run_05.tres": [
+          -0.00612057745456696,
+          0.0589904375374317
+        ]
+      }
+    },
+    {
+      "actor": "player",
+      "bones": 21,
+      "corrective_peak": {
+
+      },
+      "height_m": 1.82258016149809,
+      "idle_sole_m": -0.0000000604186549679753,
+      "max_bind_error": 0.0,
+      "max_corrective_error": 0.0,
+      "max_source_position_error_m": 0.0,
+      "max_source_rotation_error_rad": 0.000000341184517083093,
+      "meshes": 14,
+      "preset": "runner",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sole_min_max_m": {
+        "b_walk.tres": [
+          -0.0000696573651630672,
+          0.00144904274849011
+        ],
+        "jog_04.tres": [
+          0.000144238424377718,
+          0.0558284961555622
+        ],
+        "run_05.tres": [
+          -0.000452842641632145,
+          0.0532934963703156
+        ]
+      }
+    }
+  ],
+  "bank": "Antagonist_Modular_GAME21_Fit_v6.glb",
+  "clips": 3,
+  "errors": [],
+  "poses": 540,
+  "samples_per_clip": 18
+}

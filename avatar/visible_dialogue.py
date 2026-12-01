@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import re
 
-_TELL = r"(?:написал(?:а|и)?|сказал(?:а|и)?|говорил(?:а|и)?|упомянул(?:а|и)?|попросил(?:а|и)?|спросил(?:а|и)?|ответил(?:а|и)?)"
+_TELL = r"(?:написал(?:а|и)?|писал(?:а|и)?|сказал(?:а|и)?|говорил(?:а|и)?|упомянул(?:а|и)?|попросил(?:а|и)?|спросил(?:а|и)?|ответил(?:а|и)?)"
 _PRIOR = (r"(?:выше|только\s+что|до\s+этого|в\s+(?:прошл\w+|предыдущ\w+|последн\w+)\s+"
           r"(?:запрос\w*|сообщени\w*|реплик\w*|вопрос\w*|ответ\w*))")
 _TEXT_NOUN = r"(?:сообщени\w*|реплик\w*|ответ\w*|вопрос\w*|запрос\w*|фраз\w*)"
@@ -109,15 +109,16 @@ def render(query, history, *, latest_kept=True):
     if query.kind in {"user","actor","pair"}:
         if not latest_kept: return "Последней реплики в записи нет."
         user, actor=history[-1]
-        if query.kind=="actor": return "Моя предыдущая реплика:\n"+_quote(actor,1400)
+        if query.kind=="actor":
+            return "Моя предыдущая реплика:\n"+_quote(actor,1400) if actor else "В прошлом кружке я ничего не сказал."
         if query.kind=="user": return "Ваша предыдущая реплика:\n"+_quote(user,1400)
-        return "Вы: "+_quote(user,1000)+"\nЯ: "+_quote(actor,1000)
+        return "Вы: "+_quote(user,1000)+"\nЯ: "+(_quote(actor,1000) if actor else "кружок без слов.")
     blocks=[]
     size=0
     for user,actor in reversed(history[-_MAX_CITATION_CELLS:]):
         lines=[]
         if query.kind!="actor-list": lines.append("Вы: "+_quote(user,320))
-        if query.kind!="user-list": lines.append("Я: "+_quote(actor,320))
+        if query.kind!="user-list": lines.append("Я: "+(_quote(actor,320) if actor else "кружок без слов."))
         block="\n".join(lines)
         if size+len(block)>_LONG_ANSWER-85: break
         blocks.append(block)

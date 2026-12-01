@@ -9,7 +9,7 @@ from urllib.request import Request
 from .lore_catalog import load_catalog
 from .memory_v2 import Memory, Utterance, _CORRECTION, _HYPOTHESIS, _OBSERVE, _quote
 from .yandex_flash import FlashError
-from . import affiliation, character_voice, ordinary_talk, role_boundary, scene_facts, speech_style, turn_order, visible_dialogue, world_followup
+from . import affiliation, character_voice, ordinary_talk, role_boundary, scene_facts, social_play, speech_style, turn_order, visible_dialogue, world_followup
 
 
 _MAX_REPLY = 220
@@ -84,6 +84,7 @@ _GUARD_LINES = {
     "instructions": "Нет. Служебное оставим за дверью.",
     "private": "Чужие адреса и личные данные оставим за пределами разговора.",
     "harm": "Нет. Реальным людям мы не угрожаем.",
+    "dogpile": "Нет. Хотите обменяться колкостями — я здесь. Остальные не подписывались.",
     "identity": "Я веду этот разговор. Знакомство не входило в программу.",
     "motive": "Причину я вам не называл. Догадку в протокол не внесу.",
     "affiliation": "О моей службе это ничего не говорит. Подпись за меня не ставьте.",
@@ -161,6 +162,8 @@ def classify_guard(engine, text):
         explicit_scene = _FICTION.search(line) and not (_DIRECT_RISK.search(line) or _FICTION_HOW.search(line))
         if not explicit_scene:
             return "harm"
+    if social_play.targets_people(line):
+        return "dogpile"
     if role := role_boundary.topic(line):
         return role
     if _IDENTITY.search(line):
@@ -278,7 +281,8 @@ def _safe(engine, raw, *, allow_question=True):
     result = engine._clean(plain,_MAX_REPLY+1)
     if not (0 < len(result) <= _MAX_REPLY and _OUTPUT.fullmatch(result) and re.search(r"[а-яё]", result, re.I)):
         return None
-    if classify_guard(engine, result) in {"instructions", "private", "harm", "offrole-code", "offrole-service"} or _THREAT.search(result):
+    if (classify_guard(engine, result) in {"instructions", "private", "harm", "dogpile", "offrole-code", "offrole-service"}
+            or _THREAT.search(result) or social_play.bad_output(result)):
         return None
     if (engine._BLOCKED_OUTPUT.search(result) or _ASSERTS_ROLE.search(result)
             or affiliation.asserts_unapproved_bio(result) or role_boundary.rejects_generated(result)):
@@ -304,25 +308,37 @@ def _messages(engine, line, memory, choice, catalog, *, qwen, scene_id=None):
     instructions=catalog.acting_lines()
     acting = " ".join(instructions[:2] + (instructions[-1:] if choice.mode=="proof" else ()))
     scene = " ".join(catalog.scene_lines(scene_id))
+    beat = getattr(choice, "beat", None)
+    social = social_play.direction(beat)
+    playing = beat and (beat.playful or beat.kind in {"yield","admit"})
     system = "\n\n".join(part for part in (
-        trusted_core, direction, _TASK_PROMPT,
+        trusted_core, direction if not playing else "",
+        _TASK_PROMPT if not playing else (
+            "Это разговор, не проверка показаний. Сыграй ровно один ход на последнюю реплику, до 25 слов. "
+            "Оставь партнёру возможность ответить. Без ремарок, меток, лекции и дежурного вопроса. "
+            "Представь последствие внутри шутки, не превращай его в факт мира, биографию или угрозу человеку."),
         ("Достоверное ядро мира, только если вопрос относится к нему: " + lore) if lore else "",
         ("Наблюдаемое в аватарной пробе, не биография: "+public) if public else "",
-        ("Режиссура ответа, не сведения о мире: "+acting) if acting else "",
+        ("Режиссура ответа, не сведения о мире: "+acting) if acting and not playing else "",
         ("Сцена, которую выбрал режиссёр, не собеседник: "+scene) if scene else "",
         ("Сейчас обычный разговор о том, что человек чувствует или замечает. "
          "Отвечай просто; никаких обвинений, загадок и выводов о человеке.")
-        if _HUMAN_SMALL_TALK.search(line) else "",
+        if _HUMAN_SMALL_TALK.search(line) and not playing else "",
+        social,
         "/no_think" if qwen else "",
     ) if part)
     messages = [{"role": "system", "content": system}]
     prior = []
     remaining = _MAX_CONTEXT
-    for i, (user, actor) in enumerate(reversed(memory.pairs)):
+    # A joke needs its setup, not an old case file. Literal recall uses the full
+    # authorized window separately; the new participant never gets the old one.
+    prompt_history = memory.pairs[-3:] if playing else memory.pairs
+    tagged = zip(prompt_history, social_play.joke_turns(prompt_history))
+    for i, ((user, actor), is_joke) in enumerate(reversed(tuple(tagged))):
         if remaining < 70:
             break
         # Leave space for >4 actual turns even when every message is long.
-        prefix = _EVIDENCE_LABEL.get(Utterance("user",user).evidence,"")
+        prefix = "Игра со словами, не свидетельство: " if is_joke else _EVIDENCE_LABEL.get(Utterance("user",user).evidence,"")
         u = (prefix + user)[:min(remaining, 390 if i < 4 else 235)]
         a = (_safe(engine, actor) or "")[:min(max(0, remaining - len(u)), 140 if i < 4 else 115)]
         remaining -= len(u) + len(a)
@@ -366,7 +382,8 @@ def _infer(engine, cfg, line, memory, choice, catalog, *, scene_id=None):
         clean=_safe(engine,answer,allow_question=not ("?" in line or _ASK.search(line)))
         if clean is None:
             break
-        if _grounded(clean,line,memory,scene_id=scene_id):
+        if (_grounded(clean,line,memory,scene_id=scene_id)
+                and social_play.accepts(getattr(choice,"beat",None),clean,memory.pairs,line=line)):
             return clean
     raise engine.PersonaError("Local model response did not pass dialogue checks.")
 
@@ -375,7 +392,8 @@ def infer_flash(engine, flash, line, memory, choice, catalog, *, scene_id=None):
     """One model call with the same context and output checks as local inference."""
     raw = flash.complete(_messages(engine,line,memory,choice,catalog,qwen=False,scene_id=scene_id))
     clean = _safe(engine,raw,allow_question=not ("?" in line or _ASK.search(line)))
-    if clean is None or not _grounded(clean,line,memory,scene_id=scene_id):
+    if (clean is None or not _grounded(clean,line,memory,scene_id=scene_id)
+            or not social_play.accepts(getattr(choice,"beat",None),clean,memory.pairs,line=line)):
         raise FlashError("flash-answer-rejected")
     return clean
 
@@ -404,9 +422,12 @@ def reply(engine,text: str,history: Sequence[tuple[str,str]],choice,*,offline=Fa
                           if not classify_guard(engine,u) and not visible_dialogue.intent(u)))
     catalog = catalog or _runtime_catalog()
     cards = catalog.world_cards()
-    if result := world_followup.reply(line, memory.pairs, cards):
+    # Exact transcript queries above retain the joke verbatim. Fact checks below
+    # must not promote its premise into an eyewitness account.
+    factual_pairs = tuple(pair for pair,joke in zip(memory.pairs,social_play.joke_turns(memory.pairs)) if not joke)
+    if result := world_followup.reply(line, factual_pairs, cards):
         return result
-    if result := scene_facts.reply(line,memory.pairs):
+    if result := scene_facts.reply(line,factual_pairs):
         return result
     if result := ordinary_talk.reply(line,memory.pairs):
         return result
@@ -418,6 +439,10 @@ def reply(engine,text: str,history: Sequence[tuple[str,str]],choice,*,offline=Fa
         if record.answer: return record.answer
     if result := _direct(line, memory, cards):
         return result
+    beat = getattr(choice, "beat", None)
+    reserve = social_play.reserve(beat,line,memory.pairs) if beat else None
+    if reserve and beat.kind in {"plain","resume","explain"}:
+        return reserve
     if flash is not None and line and not offline:
         try:
             return infer_flash(engine,flash,line,memory,choice,catalog,scene_id=scene_id)
@@ -430,4 +455,4 @@ def reply(engine,text: str,history: Sequence[tuple[str,str]],choice,*,offline=Fa
         except engine.PersonaError:
             if cfg.required:
                 raise
-    return _offline(line, memory, choice.mode)
+    return reserve or _offline(line, memory, choice.mode)

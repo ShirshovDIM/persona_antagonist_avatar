@@ -8,7 +8,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -18,4 +18,20 @@ jobs:
           python-version: '3.11'
       - run: python -B tools/public_check.py
       - run: python -B -m unittest discover -s tests -v
+      - run: python -B -m unittest discover -s godot_demo/tests -v
       - run: python -B preview.py --demo
+      - name: Build the public Godot pack and play all five mission types from it
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          zip=Godot_v4.6.1-stable_linux.x86_64.zip
+          curl --fail --silent --show-error --location --retry 2 -o "$zip" "https://github.com/godotengine/godot-builds/releases/download/4.6.1-stable/$zip"
+          echo "cecd0cb6b55e931318a9d7237dc4197d69ea914966787a454808523626e2789f  $zip" | sha256sum --check
+          unzip -q "$zip" && chmod +x Godot_v4.6.1-stable_linux.x86_64
+          python -B "$GITHUB_WORKSPACE/tools/check_game_pack.py" --godot "$RUNNER_TEMP/Godot_v4.6.1-stable_linux.x86_64" --out "$RUNNER_TEMP/false-bottom-public.pck"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: false-bottom-public-godot-4.6.1
+          path: ${{ runner.temp }}/false-bottom-public.pck
+          if-no-files-found: error

@@ -1,20 +1,24 @@
 """Bind to the unmodified v3 message handler. No polling on import or in rehearsals."""
 import os
 from contextvars import ContextVar
+from dataclasses import replace
 from types import SimpleNamespace
 
 from .director import Choice, decide
 from . import dialogue_v2
 from .lore_catalog import load_catalog
 from .workplace import MODES
+from .qwen_lines import delivery, hint_for
+from .qwen_voice import VoiceUnavailable
 
 
 class Binding:
-    def __init__(self, workplace, stage, *, offline=False, override="auto", catalog=None, scene_id=None):
+    def __init__(self, workplace, stage, *, offline=False, override="auto", catalog=None, scene_id=None, actor=None):
         self.room=workplace.rooms["telegram"]
         self.room.require("reply","circle","voice")
         if override not in (*MODES,"auto"): raise ValueError("Invalid Telegram acting style")
         self.stage,self.override,self.offline=stage,override,offline
+        self.actor=actor
         self.catalog=catalog or load_catalog()
         # Only a host (e.g. a local rehearsal) may select this. No Telegram
         # command, prompt or flag from the participant ever sets it.
@@ -41,6 +45,25 @@ class Binding:
                     # Text is explicit in an approved group. A boundary
                     # rejection cannot be forced through a media command.
                     return self.api.call("sendMessage",{**dest,"text":answer})
+                if adapter.actor is not None:
+                    state=delivery(answer,choice.voice_hint,choice.mode)
+                    try:
+                        raw=work/"actor.wav"
+                        adapter.actor.synthesize(answer,raw,state=state)
+                        if fmt=="circle":
+                            # The waveform drives both the mouth and the soundtrack.
+                            # Release the actor's VRAM for Blender on small GPUs.
+                            adapter.actor.close()
+                            path=work/"actor.mp4"
+                            app.video_note(raw,path)
+                            upload=("sendVideoNote","video_note",path,"video/mp4",dest)
+                        else:
+                            path=work/"actor.ogg"
+                            app.voice_message(raw,path)
+                            upload=("sendVoice","voice",path,"audio/ogg",dest)
+                    except (VoiceUnavailable,app.MediaError,OSError):
+                        return self.api.call("sendMessage",{**dest,"text":answer})
+                    return self.api.upload(*upload)  # ambiguous send is never retried
                 if (fmt=="circle" and self.config.role=="strict"
                         and (os.getenv("SPEECHKIT_VOICE","").strip() or "kirill")=="kirill"
                         and answer==stage.lines[choice.mode]["text"]):
@@ -62,6 +85,12 @@ class Binding:
         guard=dialogue_v2.classify_guard(self.stage.rules,text)
         choice=decide(text,history,self.stage.rules,self.room.default_style,self.override,
                       checked_guard=guard)
+        if self.actor is not None and not choice.guard:
+            hint=hint_for(text)
+            if choice.beat:
+                if choice.beat.kind in {"plain","explain","admit","yield"}: hint="straight"
+                elif choice.beat.playful: hint="dry-play"
+            choice=replace(choice,voice_hint=hint)
         self.current.set(choice)
         options = {"flash": flash} if flash is not None else {}
         return dialogue_v2.reply(self.engines[choice.mode],text,history,choice,offline=self.offline,

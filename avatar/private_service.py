@@ -1,4 +1,4 @@
-"""Run an explicitly requested, ephemeral personal pilot. Status contains no messages, IDs or keys."""
+"""Explicit private Telegram worker. Ephemeral pilot or persistent single-owner DM."""
 from contextlib import contextmanager
 from functools import partial
 import json
@@ -9,11 +9,14 @@ import time
 from types import SimpleNamespace
 import urllib.request
 
-from .private_dialog import PrivateDialog
+from .private_dialog import INVITE_SECONDS, PrivateDialog
 from .group_room import GroupRooms
 from .telegram_room import Binding
 from .v3 import Stage
 from . import voice_delivery
+from .qwen_voice import QwenVoice
+from .owner_access import OwnerAccess
+from .presentation import GroupShow
 from .workplace import Workplace
 from .yandex_flash import FlashProvider
 
@@ -22,6 +25,7 @@ DEFAULT_STATE=Path(os.getenv("LOCALAPPDATA") or Path.home()/".local"/"state")/"P
 BASE=Path(os.environ["ANTAGONIST_STATE_DIR"]).expanduser() if os.getenv("ANTAGONIST_STATE_DIR") else DEFAULT_STATE
 BOT_FILE=BASE/"secrets"/"telegram.token"
 VOICE_FILE=BASE/"secrets"/"speechkit.token"
+OWNER_FILE=BASE/"owner"/"access.sqlite3"
 
 
 def status():
@@ -76,7 +80,7 @@ def dispatch_update(bot,groups,update):
     if isinstance(update.get("callback_query"),dict):
         bot.handle_callback(update["callback_query"])
         return
-    if isinstance(update.get("my_chat_member"),dict):
+    if groups is not None and isinstance(update.get("my_chat_member"),dict):
         groups.membership(update["my_chat_member"])
     message=update.get("message")
     if not isinstance(message,dict):
@@ -86,31 +90,54 @@ def dispatch_update(bot,groups,update):
         return
     if chat.get("type")=="private":
         bot.handle(message)
-    elif chat.get("type") in {"group","supergroup"}:
+    elif groups is not None and chat.get("type") in {"group","supergroup"}:
         groups.handle(message)
 
 
-def run_service(run, secret_hash, root, bot_file, voice_file, expected, *, flash_config=None):
+_TERMINAL_HTTP={"Telegram HTTP 400.","Telegram HTTP 401.","Telegram HTTP 403.","Telegram HTTP 404.","Telegram HTTP 409."}
+
+class _Stopped(Exception):pass
+
+def _backoff(run,seconds):
+    end=time.monotonic()+seconds
+    while time.monotonic()<end:
+        if force_stop(run):raise _Stopped()
+        time.sleep(max(0,min(1,end-time.monotonic())))
+
+def _connect_call(client,method,error,run,permanent):
+    delay=2
+    while True:
+        try:return client.call(method,timeout=10)
+        except error as exc:
+            if not permanent or str(exc) in _TERMINAL_HTTP:raise
+            mark(run,"reconnecting",access="owner",reason="telegram-unavailable")
+            _backoff(run,min(60,max(delay,exc.retry_after or 0)));delay=min(60,delay*2)
+
+def run_service(run, secret_hash, root, bot_file, voice_file, expected, *, flash_config=None, voice_samples=None, actor_config=None, owner_file=None):
     with exclusive():
         mark(run,"starting")
+        actor=None
         try:
             stage=Stage(root)
-            b=Binding(Workplace.load(),stage)
+            actor=QwenVoice(actor_config) if actor_config else None
+            b=Binding(Workplace.load(),stage,actor=actor)
             flash=FlashProvider(flash_config) if flash_config is not None else None
             for eng in b.engines.values(): eng._TIMEOUT=30
             app=b.app
             client=app.Telegram(read_key(bot_file,bot=True))
             from telegram_api import _NoRedirect
             client._opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),_NoRedirect())
-            me=client.call("getMe",timeout=10)
+            permanent=owner_file is not None
+            me=_connect_call(client,"getMe",app.TelegramError,run,permanent)
             if (not isinstance(me,dict) or me.get("is_bot") is not True or type(me.get("id")) is not int or me["id"]<=0
                     or not re.fullmatch(r"[A-Za-z0-9_]{5,32}",me.get("username",""))
                     or me["username"].lower()!=expected.lower()):
                 mark(run,"error",reason="different-bot");return 1
             if me.get("can_read_all_group_messages") is True:
                 mark(run,"error",reason="group-privacy-disabled");return 1
-            if client.call("getWebhookInfo",timeout=10).get("url"):
+            if _connect_call(client,"getWebhookInfo",app.TelegramError,run,permanent).get("url"):
                 mark(run,"error",reason="active-webhook");return 1
+            access=OwnerAccess.open(owner_file,me["id"]) if permanent else None
             # Only a custom media reply touches the SpeechKit credential. It is
             # passed explicitly to the existing HTTPS provider transport, not
             # to the environment of FFmpeg, lip sync or Blender.
@@ -119,40 +146,61 @@ def run_service(run, secret_hash, root, bot_file, voice_file, expected, *, flash
                 try:key=read_key(voice_file)
                 except (OSError,ValueError):raise tts.SpeechKitError("Voice key is not available.") from None
                 return voice_delivery.synthesize(tts,key,line,destination,mode=b.current.get().mode)
-            app.tts=SimpleNamespace(synthesize=synthesize,SpeechKitError=tts.SpeechKitError)
-            os.environ["SPEECHKIT_VOICE"]="kirill"
+            if actor is None:
+                app.tts=SimpleNamespace(synthesize=synthesize,SpeechKitError=tts.SpeechKitError)
+                os.environ["SPEECHKIT_VOICE"]="kirill"
             responder=partial(b.reply,flash=flash) if flash is not None else None
-            bot=PrivateDialog(b,client,me["username"],secret_hash,responder=responder)
-            can_join=me.get("can_join_groups") is True
-            groups=GroupRooms(b,client,bot_id=me["id"],username=me["username"],owner=lambda:bot.owner,can_join=can_join)
-            bot.group_inviter=groups.invite
+            bot=PrivateDialog(b,client,me["username"],secret_hash,responder=responder,voice_samples=voice_samples,owner_access=access)
+            invite_until=int(time.time()+INVITE_SECONDS-(time.monotonic()-bot.born))
+            can_join=not permanent and me.get("can_join_groups") is True
+            groups=None
+            show=GroupShow(bot,client,access,me) if permanent else None
+            if not permanent:
+                groups=GroupRooms(b,client,bot_id=me["id"],username=me["username"],owner=lambda:bot.owner,can_join=can_join)
+                bot.group_inviter=groups.invite
             offset=0; first=True; failures=0
             while not bot.done and not force_stop(run):
                 bot.tick()
                 if bot.done:break
+                if show:
+                    can_join=show.sync()
+                    groups=show if can_join else None
                 try:
+                    if access is not None:offset=access.offset()
                     updates=client.call("getUpdates",{"offset":offset,"limit":30,
-                        "timeout":0 if first else 8,"allowed_updates":["message","my_chat_member","callback_query"]},timeout=18)
+                        "timeout":0 if first else 8,"allowed_updates":(["message","callback_query"] if permanent and not can_join else
+                                                                    ["message","my_chat_member","callback_query"])},timeout=18)
                     if not isinstance(updates,list):raise ValueError("unexpected-update-list")
                     failures=0
                 except app.TelegramError as exc:
-                    if first or str(exc) in {"Telegram HTTP 401.","Telegram HTTP 404.","Telegram HTTP 409."}:
+                    if (first and not permanent) or str(exc) in _TERMINAL_HTTP:
                         # The v3 client reports a sanitized HTTP code, never the URL/body.
                         mark(run,"error",reason=("conflicting-poller" if str(exc)=="Telegram HTTP 409." else "telegram-unavailable"));return 1
                     failures+=1
-                    if failures>=8:mark(run,"error",reason="connection-lost");return 1
-                    time.sleep(max(2,min(30,exc.retry_after or 3)));continue
+                    if not permanent and failures>=8:mark(run,"error",reason="connection-lost");return 1
+                    if permanent:mark(run,"reconnecting",access="owner",reason="telegram-unavailable")
+                    _backoff(run,min(60,max(2,exc.retry_after or 3,min(2**min(failures,6),60) if permanent else 2)));continue
                 first=False
                 for update in updates:
                     if bot.done or force_stop(run):break
                     if not isinstance(update,dict) or type(update.get("update_id")) is not int:continue
+                    if access is not None and not access.reserve(update["update_id"]):continue
                     offset=max(offset,update["update_id"]+1)
                     try:dispatch_update(bot,groups,update)
                     except (app.TelegramError,OSError):pass  # Do not retry an ambiguous send or log its content.
                 if not bot.done:
                     mark(run,"paired" if bot.owner is not None else "ready",username=me["username"],
-                         can_join_groups=can_join,dm_llm="alice-flash" if flash is not None else "local")
-            mark(run,"stopped",reason=bot.ended_reason or "operator-stop")
+                         playbook="cold-troll-v1", group_show=("connected" if show.s["room"] else "awaiting-group") if show and show.s else "off",
+                         can_join_groups=can_join,dm_llm="alice-flash" if flash is not None else "local",
+                         voice_provider="qwen-local" if actor is not None else "speechkit",pairing=bot.pairing,
+                         access="owner" if permanent else "session",
+                         **({"owner_access":access.phase()} if permanent else {"invite_until":invite_until} if bot.owner is None else {}))
+            mark(run,"stopped",reason=bot.ended_reason or "operator-stop",pairing=bot.pairing,
+                 access="owner" if permanent else "session")
             return 0
+        except _Stopped:
+            mark(run,"stopped",reason="operator-stop");return 0
         except Exception as exc:
             mark(run,"error",reason=type(exc).__name__);return 1
+        finally:
+            if actor is not None:actor.close()

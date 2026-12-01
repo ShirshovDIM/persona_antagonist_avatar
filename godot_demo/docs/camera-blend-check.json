@@ -1,0 +1,182 @@
+{
+  "engine": "4.6.1-stable (official)",
+  "physics_hz": 60,
+  "main_seeds": [
+    1703,
+    1,
+    17,
+    2
+  ],
+  "tick_observations": 6624,
+  "incl_immediate_observations": 6912,
+  "failure_counts": {},
+  "blend_measurements": {
+    "max_input_jump_fov_deg": 0.0,
+    "max_input_jump_m": 0.0,
+    "max_ticks": 71,
+    "min_nonendpoint_fov_ticks": 24,
+    "min_ticks": 28,
+    "observations_during_blends": 3879,
+    "ordered_pair_trials": 48,
+    "peak_lens_step_m": 0.183334648609161,
+    "peak_step_fov_deg": 0.895362854003906,
+    "peak_step_turn_deg": 6.11612704323377
+  },
+  "source_sha256": {
+    "camera_lens_audit.gd": "ee002597a8feb20300b09befed9fe496a5083e01dded4ad12e019449b5d16338",
+    "camera_travel.gd": "f22be010a21ecf4712e3cb2f4be3511455a119b8fa8664d6a42a0b0a60b16999",
+    "district_camera_shell.gd": "026c5dee3d7f62a525f80079f4aa357c72b361a9463fb37a46f76ea07e6c9ea9",
+    "follow_camera.gd": "74c44e2fa27428898b4708794e3abd1244ceeb89504056e98ae7b97c96e03778",
+    "player.gd": "02bf2713250a6d581743d9ec1c05786334d72949fe47abd4f7417d28c9b25fde",
+    "verify_player_camera.gd": "a368be0215c4855a3f91fb994ec071e96cc236660dc57f32fd0f19a473ffc532"
+  },
+  "additional_seed": {
+    "seed": [
+      3
+    ],
+    "ticks": 1663,
+    "failure_counts": {}
+  },
+  "paired_facades": {
+    "authored_triangles": 730376,
+    "by_view": {
+      "0": {
+        "authored_center_blocked": 34,
+        "frames": 672,
+        "garment_substitutions": 34,
+        "globally_hidden_frames": 0,
+        "max_endpoint_m": 0.008,
+        "min_chest_distance_m": 1.40401148796082,
+        "raw_chest_blocked": 35,
+        "shell_only": 1
+      },
+      "1": {
+        "authored_center_blocked": 16,
+        "frames": 672,
+        "garment_substitutions": 16,
+        "globally_hidden_frames": 0,
+        "max_endpoint_m": 0.004,
+        "min_chest_distance_m": 1.032790184021,
+        "raw_chest_blocked": 16,
+        "shell_only": 0
+      }
+    },
+    "first_examples": {},
+    "flags": {},
+    "frames": 1344,
+    "sections": 48,
+    "seed": 1703
+  },
+  "film": {
+    "take": {
+      "blend_ticks": 220,
+      "blocked_nominal_ticks": 207,
+      "closest_to_corner_m": 0.440368711948395,
+      "keys": [
+        {
+          "delta_at_input_fov": 0.0,
+          "delta_at_input_m": 0.0,
+          "from": 0,
+          "key": "V",
+          "requested": 1,
+          "seconds": 2.2
+        },
+        {
+          "delta_at_input_fov": 0.0,
+          "delta_at_input_m": 0.0,
+          "from": 1,
+          "key": "V",
+          "requested": 2,
+          "seconds": 4.75
+        },
+        {
+          "delta_at_input_fov": 0.0,
+          "delta_at_input_m": 0.0,
+          "from": 2,
+          "key": "1",
+          "requested": 0,
+          "seconds": 7.1
+        },
+        {
+          "delta_at_input_fov": 0.0,
+          "delta_at_input_m": 0.0,
+          "from": 0,
+          "key": "2",
+          "requested": 1,
+          "seconds": 10.85
+        },
+        {
+          "delta_at_input_fov": 0.0,
+          "delta_at_input_m": 0.0,
+          "from": 1,
+          "key": "3",
+          "requested": 2,
+          "seconds": 12.15
+        },
+        {
+          "delta_at_input_fov": 0.0,
+          "delta_at_input_m": 0.0,
+          "from": 2,
+          "key": "1",
+          "requested": 0,
+          "seconds": 12.4
+        },
+        {
+          "delta_at_input_fov": 0.0,
+          "delta_at_input_m": 0.0,
+          "from": 0,
+          "key": "3",
+          "requested": 2,
+          "seconds": 16.9
+        },
+        {
+          "delta_at_input_fov": 0.0,
+          "delta_at_input_m": 0.0,
+          "from": 2,
+          "key": "1",
+          "requested": 0,
+          "seconds": 19.05
+        }
+      ],
+      "last_chase_arm_m": 3.24999976158142,
+      "mapped_wasd_ticks": 498,
+      "seed": 1703,
+      "source_sha256": {
+        "follow": "74c44e2fa27428898b4708794e3abd1244ceeb89504056e98ae7b97c96e03778",
+        "player": "02bf2713250a6d581743d9ec1c05786334d72949fe47abd4f7417d28c9b25fde",
+        "travel": "f22be010a21ecf4712e3cb2f4be3511455a119b8fa8664d6a42a0b0a60b16999"
+      },
+      "valid": true,
+      "walk_m": 13.9022205672227,
+      "windowed_real_input": true
+    },
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "60/1",
+        "duration": "21.033008",
+        "nb_frames": "1262"
+      }
+    ],
+    "file": "smooth-camera-views.mp4",
+    "sha256": "bbd3b6f3ccfe12f63a7255c78916813d68bfc3fa759ecb2bb0c3c22f3b8cd4c9"
+  },
+  "paired_matches": {
+    "total": {
+      "trials": 450,
+      "antagonist": 166,
+      "player": 284,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.3688888888888889
+    },
+    "new_source_fingerprint": "c1af5372a058df7c002a96734722241a87b0081811c0f1de4b5bfefe7095fe68",
+    "number_of_changed_durations_over_0_005s": 0,
+    "changes_to_outcome_or_reason": [],
+    "threshold_passed": true,
+    "integrity_failures": []
+  },
+  "scope": "Full offline Main; real native art and CharacterBody walking; static visual triangles near the routes; main camera frustum/LOS and skinned witnesses, not pixel-perfect or exhaustive over every seed."
+}

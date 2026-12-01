@@ -1,0 +1,84 @@
+{
+  "mode": "paired replay, v7 fixed seeds, offline Godot physics; no rendering in these 450 matches",
+  "art_receipt": {
+    "look_b.glb": "28601976499a8287b0d2f184c1ebdd7fc4d04be3ce5974193b9760a0395ac577",
+    "runner.glb": "8ce960b0ad1c24e572e6bf2e72f9480c3acb04c2dd09890ba434626843fa37b7",
+    "local_crew.glb": "f959edbf3462efcfa3b305363d0efdb2c5406c91c2c678c7309c461d11ed30a8",
+    "local_henley.glb": "b393b0428d840b29565f190cf23f50976690620d69b866ff94127ff69a498f22",
+    "local_field.glb": "8e66e5ff60c061447597689827ae012d1d9efb70f00cb81ae5149be5ca650b59"
+  },
+  "master_sha256": "471fe157987df03efce35a0685fc680ee0becfb83dededa371504a5fe07300ec",
+  "bank": "Fit v6",
+  "previous_source_fingerprint": "7d0fb604478b76e2f2530fcf990f46904c4b0e85c2e323b3a64ff8aefa0c285a",
+  "new_source_fingerprint": "e61c3e9a4b4ab40a26e1fc4a058024084b4345d0dc1710189823106e8f2f6ca7",
+  "seeds": [
+    296289651,
+    604631668,
+    1783410370,
+    2051618606,
+    1724360010,
+    1682059644,
+    1355162583,
+    2017979438,
+    212148176,
+    995545394
+  ],
+  "total": {
+    "trials": 450,
+    "antagonist": 166,
+    "player": 284,
+    "draw": 0,
+    "timeout": 0,
+    "antagonist_rate": 0.3688888888888889
+  },
+  "profiles": {
+    "cold": {
+      "trials": 150,
+      "antagonist": 54,
+      "player": 96,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.36
+    },
+    "irony": {
+      "trials": 150,
+      "antagonist": 47,
+      "player": 103,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.31333333333333335
+    },
+    "proof": {
+      "trials": 150,
+      "antagonist": 65,
+      "player": 85,
+      "draw": 0,
+      "timeout": 0,
+      "antagonist_rate": 0.43333333333333335
+    }
+  },
+  "pursuit": {
+    "authentic_catches": 48,
+    "authentic_filings": 17,
+    "routes_escaped": 42,
+    "stamps_delivered": 73
+  },
+  "changes_to_outcome_or_reason": [],
+  "number_of_changed_durations_over_0_005s": 0,
+  "threshold_passed": true,
+  "integrity_failures": [],
+  "proven_player_access": true,
+  "complete_motion": true,
+  "raw_sha256": {
+    "paired-296289651.json": "70bce9c5dbee6b8298d585dc23a663e2ac5384d3250984ffaedbcf31ac310892",
+    "paired-604631668.json": "6dcac24b60191f13d3a6c44b0c09c02b6d2580e9281f4fde2806c86aaaaa9a64",
+    "paired-1783410370.json": "45d3139dc7590f5ed22d4db978c17049716959133a0f7e64390217ef6d8ea116",
+    "paired-2051618606.json": "4c373d81a4cde710a7a0d3f16765662ce3144f0fced75e43241e286684e35ea9",
+    "paired-1724360010.json": "4fa1ea6a1248dba0bb179f594599625ce865385b94aadbe9e1130981ef46513d",
+    "paired-1682059644.json": "713a0c2c9bd75a6bf57d6e39799ff7ab94bfab7671e6684da394d593d65446c4",
+    "paired-1355162583.json": "c253b80c1826b6ef74181dc459d706d979ba2481f3f48b94aadb66f7c63ad4fa",
+    "paired-2017979438.json": "75eced88c355a2d15fbb56216eeaea9fc1a00b600cc3e4ec88a3c3c8aa4963fd",
+    "paired-212148176.json": "09479ffc6c2d09352b1440037814dea90c5c0ba35493eb08ba2789fa0936704f",
+    "paired-995545394.json": "7f8e47e1a060bf25841ed87e75c3b1bcbfc15f474884a052f25d21c634de2232"
+  }
+}
