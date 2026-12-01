@@ -1,6 +1,8 @@
 # Познакомиться с Антагонистом
 
-**[Посмотреть интро (16,5 с, MP4)](https://raw.githubusercontent.com/ShirshovDIM/persona_antagonist_avatar/main/docs/media/antagonist-intro.mp4)** · [Карточка бота](https://t.me/AntagonistFBBot) · [Исходники](https://github.com/ShirshovDIM/persona_antagonist_avatar).
+**[Посмотреть «Лифт» (9,5 с, MP4)](https://raw.githubusercontent.com/ShirshovDIM/persona_antagonist_avatar/main/docs/media/antagonist-intro.mp4)** · [Карточка бота](https://t.me/AntagonistFBBot) · [Исходники](https://github.com/ShirshovDIM/persona_antagonist_avatar).
+
+В мире игры он старается опередить игрока и помешать ему. В Telegram это наглый интернет-тролль, с которым можно поговорить, а не противник в квесте. Показ демки с мини-квестами будет позже.
 
 **В подключённой группе** ответьте на любое сообщение Антагониста через «Ответить». Если его сообщений пока не видно, обратитесь прямо к нему, например:
 
@@ -13,14 +15,15 @@
 ### Ведущему
 
 1. [Подключите тестовую группу](../GROUP-SHOW.md) из лички владельца командой `/group`. Публичная ссылка на карточку — **не** ссылка для привязки комнаты.
-2. Отправьте [файл интро](../media/antagonist-intro.mp4) в Telegram **как видео**, а содержимое [message.ru.txt](message.ru.txt) вставьте в подпись. В ней есть обе ссылки; не надо сканировать QR с собственного телефона.
-3. Ролик — монтаж портрета и **настоящего подготовленного видеоответа** «Позови старшего». Запрос восстановлен по репетиции штатного группового обработчика с подставным транспортом. Это не скрытая запись участников и не демонстрация спонтанной генерации пасхалки. Ответ слышен и продублирован субтитрами.
+2. Отправьте [файл интро](../media/antagonist-intro.mp4) в Telegram **как видео** с [готовой подписью](message.ru.txt). Ссылки и подсказка к пасхалке находятся в подписи, а не в кадре.
+3. Это самостоятельная сценка от первого лица. Двое у лифта: один просит придержать двери, другой тянется к кнопке. Это не запись чата, не фрагмент квеста и не ролик, который откроется по подсказке.
 
-### Пересобрать монтаж (не требуется зрителю)
+### Переснять «Лифт» (не требуется зрителю)
 
-Нужны Python, Pillow, OpenCV с QRCodeEncoder, FFmpeg, исходный анимированный портрет, файл `senior.mp4` из notes-v2 и [локальные сценические зависимости](../TELEGRAM-EGGS.md). Подготовьте новый каталог для результата. Репетиция не запускает бота; рендер не вызывает облачные модели.
+Исходник — неанимированный `source/Antagonist_B.blend` сценического v3. Лифт, свет, движения, склейки и звук созданы для этого фильма. Готовые кружки и кадры профиля не используются. Нужны Blender 5.3, Python с NumPy и SciPy, FFmpeg/ffprobe. Для реплик — локальный [актёр «Кромка» B](../TELEGRAM-VOICE.md) и отдельный локальный Qwen VoiceDesign для голоса у дверей. Бот не запускается.
 
-    python -B -X utf8 tools/egg_studio/rehearse.py /path/to/receipt.json
-    python -s -B -X utf8 tools/egg_studio/tester_intro.py /path/to/portrait.mp4 /path/to/notes-v2/senior.mp4 /path/to/receipt.json /path/to/new-intro.mp4
+    python -B -X utf8 tools/lift_intro/voices.py WORK/audio --passenger-model /path/to/local/VoiceDesign
+    blender -b /path/to/v3/source/Antagonist_B.blend --python-exit-code 9 --python tools/lift_intro/shoot.py -- --stage /path/to/v3 --audio WORK/audio --output WORK/fresh-frames
+    python -B tools/lift_intro/finish.py WORK/fresh-frames WORK/audio WORK/new-lift.mp4
 
-Для Linux укажите `--font-dir /usr/share/fonts/truetype/dejavu`. Для публикации проверяется хеш именно согласованного монтажа: другие MP4 не проходят проверку.
+Для предварительного просмотра укажите другой новый каталог и флаг `--proof` у Blender. Рендер пишет замеры контакта пальца с кнопкой; сборщик требует все 228 новых кадров и полностью декодирует готовый файл. Исходная модель, отдельные голоса и рабочие файлы не публикуются.

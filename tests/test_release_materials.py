@@ -33,6 +33,27 @@ class ReleaseMaterialTests(unittest.TestCase):
         self.assertEqual(boxes[0], b"ftyp")
         self.assertLess(boxes.index(b"moov"), boxes.index(b"mdat"))
 
+    def test_lift_release_has_the_full_nine_and_a_half_seconds_and_only_picture_and_sound(self):
+        def children(blob):
+            pos=0
+            while pos<len(blob):
+                n,tag=struct.unpack_from(">I4s",blob,pos)
+                self.assertTrue(8<=n<=len(blob)-pos)
+                yield tag,blob[pos+8:pos+n]
+                pos+=n
+        data=(ROOT / check.INTRO).read_bytes()
+        movie=list(children(dict(children(data))[b"moov"]))
+        header=dict(movie)[b"mvhd"]
+        self.assertEqual(header[0],0)
+        scale,duration=struct.unpack_from(">II",header,12)
+        self.assertEqual(duration*2,scale*19)
+        streams=[]
+        for tag,track in movie:
+            if tag==b"trak":
+                media=dict(children(track))[b"mdia"]
+                streams.append(dict(children(media))[b"hdlr"][8:12])
+        self.assertCountEqual(streams,[b"vide",b"soun"])
+
     def test_narrow_exception_does_not_allow_other_clips_or_group_invites(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
